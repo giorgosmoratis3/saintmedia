@@ -1,4 +1,4 @@
-import { Instagram, Lock, Linkedin } from "lucide-react";
+import { Instagram, Lock } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import saintmediaLogo from "@/assets/saintmedia-logo-white.png";
@@ -125,9 +125,6 @@ const Footer = () => {
                 </a>
                 <a href={footerContent.tiktok_url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#1E3A8A] hover:scale-110 transition-all duration-300 text-white" aria-label="TikTok">
                   <TikTokIcon />
-                </a>
-                <a href="https://www.linkedin.com/in/giorgos-moratis-59b223377/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#1E3A8A] hover:scale-110 transition-all duration-300 text-white" aria-label="LinkedIn">
-                  <Linkedin className="w-5 h-5" />
                 </a>
               </div>
             </div>
