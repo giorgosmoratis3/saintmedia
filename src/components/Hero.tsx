@@ -295,7 +295,7 @@ const Hero = () => {
 
   return (
     <section className="relative isolate overflow-hidden text-white px-6 md:px-12 lg:px-20 pt-10 md:pt-14 lg:pt-16 pb-4 md:pb-6">
-      <div className="relative mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] items-center gap-10 md:gap-6 lg:gap-12 min-h-[420px] pb-8 md:pb-10">
+      <div className="relative mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] items-center gap-10 md:gap-6 lg:gap-12 min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-9.5rem)] lg:min-h-[calc(100svh-10rem)] pb-12 md:pb-20">
         <div className="min-w-0 text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[.12] bg-white/[.08] px-3 py-1 text-[10px] md:text-xs tracking-wider font-medium uppercase text-white/70 backdrop-blur-xl"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />SAINTMEDIA · Web &amp; AI Studio</div>
           <SaintHeroTitle key={language} language={language} />
@@ -433,7 +433,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[12px] border border-white/15 bg-[#202020]">
+      <div className="relative mx-auto mt-12 md:mt-20 lg:mt-24 max-w-7xl overflow-hidden rounded-[12px] border border-white/15 bg-[#202020]">
         <div className="relative flex min-h-[45px] items-center justify-between border-b border-white/10 bg-[#2b2b2b] px-4 md:px-5">
           <div className="flex items-center gap-[7px]" aria-hidden="true"><span className="h-3 w-3 rounded-full bg-[#ff5f57]"/><span className="h-3 w-3 rounded-full bg-[#febc2e]"/><span className="h-3 w-3 rounded-full bg-[#28c840]"/></div>
           <span className="absolute left-1/2 -translate-x-1/2 text-xs font-medium text-white/65 whitespace-nowrap">SaintMedia — Workflow</span>
