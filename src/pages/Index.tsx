@@ -20,6 +20,7 @@ import PackagesCarousel from "@/components/PackagesCarousel";
 import FaqSection from "@/components/FaqSection";
 
 const projectSites = [
+  { domain: "saint.software", name: "Saint Theme" },
   { domain: "bekeridistravel.gr", name: "Bekeridis Travel" },
   { domain: "fr-xaleplis.gr", name: "FR Xaleplis" },
   { domain: "topatriko-aigio.gr", name: "To Patriko" },
