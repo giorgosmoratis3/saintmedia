@@ -72,7 +72,7 @@ const Footer = () => {
         className="relative pt-16 pb-10"
         style={{
           background:
-            "linear-gradient(180deg, #1E3A8A 0%, #1E40AF 40%, #0F172A 100%)",
+            "linear-gradient(180deg, #292929 0%, #242424 40%, #181818 100%)",
         }}
       >
         {/* Animated wave — rises out of the footer top, no seam */}
@@ -89,17 +89,17 @@ const Footer = () => {
           >
             <path
               d="M0,120 C240,40 480,200 720,120 C960,40 1200,200 1440,120 C1680,40 1920,200 2160,120 C2400,40 2640,200 2880,120 L2880,210 L0,210 Z"
-              fill="#1E3A8A"
+              fill="#292929"
               opacity="0.35"
             />
             <path
               d="M0,140 C240,80 480,200 720,140 C960,80 1200,200 1440,140 C1680,80 1920,200 2160,140 C2400,80 2640,200 2880,140 L2880,210 L0,210 Z"
-              fill="#1E3A8A"
+              fill="#292929"
               opacity="0.65"
             />
             <path
               d="M0,160 C240,110 480,200 720,160 C960,110 1200,200 1440,160 C1680,110 1920,200 2160,160 C2400,110 2640,200 2880,160 L2880,210 L0,210 Z"
-              fill="#1E3A8A"
+              fill="#292929"
             />
           </svg>
         </div>
@@ -107,7 +107,7 @@ const Footer = () => {
 
         {/* Soft glow */}
         <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-3xl opacity-30"
-          style={{ background: "radial-gradient(circle, #60A5FA 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, #606060 0%, transparent 70%)" }} />
 
         <div className="container-max px-6 md:px-12 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr_1fr] gap-10 md:gap-8">
@@ -121,10 +121,10 @@ const Footer = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <a href={footerContent.instagram_url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#1E3A8A] hover:scale-110 transition-all duration-300 text-white" aria-label="Instagram">
+                <a href={footerContent.instagram_url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#292929] hover:scale-110 transition-all duration-300 text-white" aria-label="Instagram">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href={footerContent.tiktok_url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#1E3A8A] hover:scale-110 transition-all duration-300 text-white" aria-label="TikTok">
+                <a href={footerContent.tiktok_url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white hover:text-[#292929] hover:scale-110 transition-all duration-300 text-white" aria-label="TikTok">
                   <TikTokIcon />
                 </a>
               </div>
