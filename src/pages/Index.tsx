@@ -55,7 +55,7 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
     </div>
   );
   return (
-    <section className="sm-wave-marquee sm-wave-tools" aria-labelledby={headingId}>
+    <section className={`sm-wave-marquee sm-wave-tools ${tools ? "sm-wave-tech" : ""}`} aria-labelledby={headingId}>
       <style>{`
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
         .sm-wave-tools { --sm-wave:#28282b; padding:24px 0; }
@@ -80,7 +80,14 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
         .sm-wave-panel p { color:#444444; font-size:clamp(14px,1.5vw,19px); font-weight:500; line-height:1.5; margin:0 auto; max-width:820px; }
         @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
         @media(max-width:767px) { .sm-wave-marquee { padding:21px 0; } .sm-wave-edge { height:23px; } .sm-wave-panel { padding:18px 20px; } .sm-wave-panel p { font-size:14px; } .sm-wave-tools { padding:17px 0; } .sm-wave-tools .sm-wave-edge { height:19px; } .sm-wave-tools .sm-wave-panel { padding:15px 20px; } }
-        @media(prefers-reduced-motion:reduce) { .sm-wave-layer { animation:none; } }
+        .sm-wave-tech { padding:0; margin:0 auto; width:calc(100% - 48px); max-width:1200px; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:#171719; }
+        .sm-wave-tech .sm-wave-edge { display:none; }
+        .sm-wave-tech .sm-wave-panel { background:transparent; padding:32px 24px; }
+        .sm-wave-tech::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.075),transparent 65%); }
+        .sm-wave-tech::after { content:""; position:absolute; top:0; left:0; width:35%; height:1px; background:linear-gradient(90deg,transparent,#898991,transparent); animation:sm-tech-sweep 7s ease-in-out infinite alternate; }
+        @keyframes sm-tech-sweep { from { transform:translateX(-100%); } to { transform:translateX(300%); } }
+        @media(max-width:767px) { .sm-wave-tech { width:calc(100% - 40px); } .sm-wave-tech .sm-wave-panel { padding:24px 18px; } }
+        @media(prefers-reduced-motion:reduce) { .sm-wave-layer,.sm-wave-tech::after { animation:none; } }
       `}</style>
       {edge(false)}
       <div className="sm-wave-panel">
