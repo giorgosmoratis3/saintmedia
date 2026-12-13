@@ -12,7 +12,6 @@ const AdminAuth = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -79,18 +78,6 @@ const AdminAuth = () => {
     setIsLoading(true);
 
     try {
-      if (isSignUp) {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/admin` },
-        });
-        if (error) throw error;
-        toast({
-          title: t.adminAuth.signupSuccess,
-          description: t.adminAuth.signupDescription,
-        });
-      } else {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
 
@@ -113,7 +100,6 @@ const AdminAuth = () => {
             });
           }
         }
-      }
     } catch (error: any) {
       let message = t.adminAuth.genericError;
       if (error.message.includes("Invalid login credentials")) {
@@ -142,7 +128,7 @@ const AdminAuth = () => {
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold text-white mb-2">{t.adminAuth.title}</h1>
             <p className="text-white/60 text-sm">
-              {isSignUp ? t.adminAuth.signupSubtitle : t.adminAuth.subtitle}
+              {t.adminAuth.subtitle}
             </p>
           </div>
 
@@ -185,18 +171,10 @@ const AdminAuth = () => {
               disabled={isLoading}
               className="w-full h-12 bg-white/20 backdrop-blur-xl border border-white/20 rounded-xl text-white font-medium hover:bg-white/30 transition-all disabled:opacity-50"
             >
-              {isLoading ? t.adminAuth.loading : isSignUp ? t.adminAuth.signup : t.adminAuth.login}
+              {isLoading ? t.adminAuth.loading : t.adminAuth.login}
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <button
-              onClick={() => setIsSignUp(!isSignUp)}
-              className="text-sm text-white/50 hover:text-white transition-colors"
-            >
-              {isSignUp ? t.adminAuth.hasAccount : t.adminAuth.noAccount}
-            </button>
-          </div>
         </div>
 
         <a
