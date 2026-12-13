@@ -47,39 +47,35 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
 
 const ServicesWaveMarquee = () => {
   const { language } = useLanguage();
-  const labels = language === "el"
-    ? ["Web Development", "AI Automation", "Shopify E-Commerce", "AI Chatbots"]
-    : ["Web Development", "AI Automation", "Shopify E-Commerce", "AI Chatbots"];
+  const el = language === "el";
   const edge = (bottom: boolean) => (
     <div aria-hidden="true" className={`sm-wave-edge ${bottom ? "sm-wave-bottom" : ""}`}>
       {[0, 1, 2].map(i => <svg key={i} className={`sm-wave-layer sm-wave-layer-${i}`} viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C480 -10 960 130 1440 60C1920 -10 2400 130 2880 60V120H0Z" /></svg>)}
     </div>
   );
   return (
-    <section aria-label={language === "el" ? "Οι υπηρεσίες μας" : "Our services"} className="sm-wave-marquee">
+    <section className="sm-wave-marquee" aria-labelledby="sm-wave-heading">
       <style>{`
-        .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:15px 0; --sm-wave:#1d1d1f; }
-        .sm-wave-edge { position:absolute; inset:0 0 auto; height:16px; overflow:hidden; pointer-events:none; }
+        .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:24px 0; --sm-wave:#303034; }
+        .sm-wave-edge { position:absolute; inset:0 0 auto; height:26px; overflow:hidden; pointer-events:none; }
         .sm-wave-bottom { top:auto; bottom:0; transform:scaleY(-1); }
         .sm-wave-layer { position:absolute; inset:0 auto 0 0; width:200%; height:100%; fill:var(--sm-wave); animation:sm-wave-drift 9s linear infinite; }
-        .sm-wave-layer-0 { opacity:.25; animation-duration:14s; animation-delay:-4s; }
-        .sm-wave-layer-1 { opacity:.5; animation-direction:reverse; animation-delay:-2s; }
+        .sm-wave-layer-0 { fill:#77777f; opacity:.42; animation-duration:14s; animation-delay:-4s; }
+        .sm-wave-layer-1 { fill:#515159; opacity:.8; animation-direction:reverse; animation-delay:-2s; }
         .sm-wave-layer-2 { animation-delay:-3s; }
         .sm-wave-bottom .sm-wave-layer { animation-direction:reverse; }
-        .sm-wave-panel { position:relative; overflow:hidden; background:var(--sm-wave); padding:12px 0; }
-        .sm-wave-track { display:flex; width:max-content; animation:sm-wave-drift 27s linear infinite; }
-        .sm-wave-copy { display:flex; align-items:center; flex:none; }
-        .sm-wave-copy span { display:flex; align-items:center; gap:30px; padding-right:30px; color:#e7e7e7; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
-        .sm-wave-copy span::after { content:""; width:4px; height:4px; border-radius:50%; background:#818181; }
-        .sm-wave-marquee:hover .sm-wave-track { animation-play-state:paused; }
+        .sm-wave-panel { position:relative; z-index:1; background:var(--sm-wave); text-align:center; padding:15px 20px; }
+        .sm-wave-panel h2 { color:#fff; font-size:clamp(20px,2.4vw,30px); line-height:1.2; font-weight:700; letter-spacing:-.025em; margin:0 0 6px; }
+        .sm-wave-panel p { color:#dedee2; font-size:13px; line-height:1.5; margin:0 auto; max-width:650px; }
         @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-        @media(max-width:767px) { .sm-wave-marquee { padding:9px 0; } .sm-wave-edge { height:10px; } .sm-wave-panel { padding:9px 0; } .sm-wave-copy span { font-size:11px; gap:20px; padding-right:20px; } }
-        @media(prefers-reduced-motion:reduce) { .sm-wave-layer,.sm-wave-track { animation:none; } .sm-wave-panel { overflow-x:auto; } .sm-wave-copy[aria-hidden="true"] { display:none; } }
+        @media(max-width:767px) { .sm-wave-marquee { padding:18px 0; } .sm-wave-edge { height:20px; } .sm-wave-panel { padding:12px 16px; } .sm-wave-panel p { font-size:12px; } }
+        @media(prefers-reduced-motion:reduce) { .sm-wave-layer { animation:none; } }
       `}</style>
       {edge(false)}
-      <div className="sm-wave-panel"><div className="sm-wave-track">
-        {[0,1].map(copy => <div key={copy} className="sm-wave-copy" aria-hidden={copy === 1 ? true : undefined}>{[...labels,...labels].map((label,i) => <span key={i}>{label}</span>)}</div>)}
-      </div></div>
+      <div className="sm-wave-panel">
+        <h2 id="sm-wave-heading">{el ? "Σχεδιασμένο γύρω από την επιχείρησή σου" : "Built Around Your Business"}</h2>
+        <p>{el ? "Από την πρώτη ιδέα μέχρι την υλοποίηση, δημιουργούμε ψηφιακές λύσεις που εξελίσσονται μαζί σου." : "From the first idea to launch, we build digital solutions that grow with your business."}</p>
+      </div>
       {edge(true)}
     </section>
   );
