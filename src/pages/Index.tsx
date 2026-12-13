@@ -189,7 +189,7 @@ const ServiceComparison = () => {
           <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Ενδεικτικά σενάρια μηνιαίου κόστους, όχι επιβεβαιωμένες τιμές ανταγωνιστών. Οι υπηρεσίες, το hosting και οι επαναλαμβανόμενες χρεώσεις της SaintMedia εξαρτώνται από το έργο και το συμφωνημένο πακέτο." : "Illustrative monthly cost scenarios, not verified competitor prices. SaintMedia services, hosting and ongoing fees depend on your project and agreed package."}</p>
+      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Ενδεικτικά κόστη. Οι παροχές εξαρτώνται από το πακέτο." : "Estimated costs. Services vary by package."}</p>
     </section>
   );
 };
