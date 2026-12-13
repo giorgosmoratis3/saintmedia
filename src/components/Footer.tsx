@@ -45,7 +45,7 @@ const Footer = () => {
       links: [
         { label: isEl ? "Ανάπτυξη Ιστοσελίδας" : "Website Development", href: "/website-setup" },
         { label: isEl ? "Ανάπτυξη E-Shop" : "E-Shop Development", href: "/eshop-setup" },
-        { label: isEl ? "Υπηρεσίες" : "Services", href: "/services" },
+        
         { label: isEl ? "Γίνε Συνεργάτης" : "Affiliate", href: "/affiliate" },
       ],
     },
@@ -53,6 +53,7 @@ const Footer = () => {
       title: isEl ? "ΕΤΑΙΡΕΙΑ" : "COMPANY",
       links: [
         { label: isEl ? "Αρχική" : "Home", href: "/" },
+        { label: isEl ? "Πώς λειτουργεί" : "How it works", href: "/how-it-works" },
         { label: isEl ? "Επικοινωνία" : "Contact", href: "/contact" },
       ],
     },
