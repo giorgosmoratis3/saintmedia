@@ -26,10 +26,12 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (req.method !== "POST") return new Response(null, { status: 405, headers: corsHeaders });
   try {
     const body = await req.json();
     const { priceId, mode, additionalPriceIds, customNote } = body;
-    if (!priceId) throw new Error("Missing priceId");
+    if (!priceId || !["payment", "subscription"].includes(mode || "payment") || (additionalPriceIds != null && (!Array.isArray(additionalPriceIds) || additionalPriceIds.length > 1 || additionalPriceIds.includes(priceId)))) throw new Error("Invalid checkout request");
+    if (additionalPriceIds?.length && (priceId !== "price_1TBoVdRTMlADIN63yS7VRrsh" || additionalPriceIds[0] !== "price_1T8hBjRTMlADIN63D5czFXJn" || mode !== "subscription")) throw new Error("Invalid checkout combination");
 
     // Validate all price IDs against whitelist
     if (!ALLOWED_PRICE_IDS.has(priceId)) {
@@ -47,7 +49,9 @@ serve(async (req) => {
       apiVersion: "2025-08-27.basil",
     });
 
-    const origin = req.headers.get("origin") || "https://saintmedia.lovable.app";
+    const allowedOrigins = new Set(["https://saintmedia.gr", "https://www.saintmedia.gr", "https://saintmedia.online", "https://saintmedia.lovable.app", "https://id-preview--5f43169c-5156-4adf-9501-1b8ae7438969.lovable.app"]);
+    const requestedOrigin = req.headers.get("origin") || "";
+    const origin = allowedOrigins.has(requestedOrigin) ? requestedOrigin : "https://saintmedia.gr";
 
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
       { price: priceId, quantity: 1 },
@@ -101,7 +105,8 @@ serve(async (req) => {
       status: 200,
     });
   } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Checkout creation failed", error);
+    const msg = "Unable to create checkout. Please try again.";
     return new Response(JSON.stringify({ error: msg }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
