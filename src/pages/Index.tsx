@@ -20,42 +20,61 @@ import PackagesCarousel from "@/components/PackagesCarousel";
 import FaqSection from "@/components/FaqSection";
 
 const projectSites = [
-  { domain: "bekeridistravel.gr", name: "Bekeridis Travel", mark: "BT" },
-  { domain: "fr-xaleplis.gr", name: "FR Xaleplis", mark: "FR" },
-  { domain: "topatriko-aigio.gr", name: "To Patriko", mark: "TP" },
-  { domain: "csstavrianou.com", name: "CS Stavrianou", mark: "CS" },
+  { domain: "bekeridistravel.gr", name: "Bekeridis Travel" },
+  { domain: "fr-xaleplis.gr", name: "FR Xaleplis" },
+  { domain: "topatriko-aigio.gr", name: "To Patriko" },
+  { domain: "csstavrianou.com", name: "CS Stavrianou" },
 ];
 
-const ProjectMarquee = () => {
+const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) => {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden bg-[#222]">
+      {failed ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <span className="text-sm font-medium text-white/75">{name}</span>
+          <span className="text-xs text-white/40">{domain}</span>
+        </div>
+      ) : (
+        <img src={`https://image.thum.io/get/width/800/crop/750/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"/>
+      )}
+    </div>
+  );
+};
+
+const SelectedProjects = () => {
   const { language } = useLanguage();
   const el = language === "el";
-  const [paused, setPaused] = useState(false);
   return (
     <section id="projects" aria-labelledby="selected-work-title" className="relative overflow-hidden py-12 md:py-20 text-white">
       <style>{`
-        @keyframes saint-project-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @keyframes saint-project-enter { from { opacity:0; transform:translateX(32px); } to { opacity:1; transform:translateX(0); } }
-        .saint-project-track { display:flex; width:max-content; animation: saint-project-scroll 28s linear infinite; }
-        .saint-project-viewport:hover .saint-project-track, .saint-project-viewport:focus-within .saint-project-track, .saint-project-viewport[data-paused="true"] .saint-project-track { animation-play-state:paused; }
-        @supports (animation-timeline: view()) { .saint-project-heading { animation:saint-project-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; } }
-        @media (prefers-reduced-motion: reduce) { .saint-project-track { animation:none; width:100%; } .saint-project-copy { display:none !important; } .saint-project-group { width:100%; flex-wrap:wrap; justify-content:center; } .saint-project-heading { animation:none; } .saint-project-viewport { mask-image:none !important; } }
+        @keyframes saint-project-reveal { from { opacity:0; transform:translateX(64px) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
+        .saint-project-card { opacity:1; }
+        .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; }
+        @media (prefers-reduced-motion: reduce) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:none; } }
       `}</style>
-      <div className="saint-project-heading mx-auto max-w-7xl px-6 md:px-12 lg:px-20 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[11px] uppercase tracking-[.2em] text-white/45">SaintMedia Portfolio</p><h2 id="selected-work-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Επιλεγμένα έργα." : "Selected projects."}</h2></div>
-        <button type="button" onClick={() => setPaused(v=>!v)} aria-pressed={paused} className="rounded-[4px] border border-white/15 px-3 py-2 text-xs text-white/65 hover:text-white">{paused ? (el ? "Συνέχεια" : "Resume") : (el ? "Παύση" : "Pause")} <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span></button>
-      </div>
-      <div className="saint-project-viewport overflow-hidden" data-paused={paused} style={{maskImage:"linear-gradient(90deg,transparent 0%,black 7%,black 93%,transparent 100%)"}}>
-        <div className="saint-project-track">
-          {[0,1].map(copy => <div key={copy} aria-hidden={copy===1 ? true : undefined} className={`saint-project-group flex shrink-0 gap-4 pr-4 ${copy===1?"saint-project-copy":""}`}>
-            {projectSites.map(site => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" tabIndex={copy===1?-1:0} className="group relative flex flex-col w-[280px] sm:w-[340px] md:w-[390px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/[.04] hover:border-white/30 transition-colors">
-              <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-4 py-3"><span className="h-2 w-2 rounded-full bg-[#ff5f57]"/><span className="h-2 w-2 rounded-full bg-[#febc2e]"/><span className="h-2 w-2 rounded-full bg-[#28c840]"/><span className="ml-3 text-[11px] text-white/55 truncate">{site.domain}</span></div>
-              <div className="relative h-40 md:h-48 flex items-center justify-center overflow-hidden bg-gradient-to-br from-white/[.07] to-transparent">
-                <span aria-hidden="true" className="absolute text-[120px] font-bold tracking-tighter text-white/[.035] select-none">{site.mark}</span>
-                <span className="relative flex flex-col items-center gap-2"><img src={`https://www.google.com/s2/favicons?domain=${site.domain}&sz=64`} alt="" loading="lazy" className="w-10 h-10 object-contain rounded-md" onError={e=>{e.currentTarget.style.display="none"}}/><span className="text-xl font-semibold text-white/90">{site.name}</span></span>
-              </div>
-              <div className="flex items-center justify-between gap-3 p-4 border-t border-white/10"><span className="text-sm text-white/65">{site.domain}</span><span className="text-sm text-white/70 group-hover:translate-x-1 transition-transform">↗</span></div>
-            </a>)}
-          </div>)}
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+        <div className="mb-8 md:mb-10">
+          <p className="text-[11px] uppercase tracking-[.2em] text-white/45">SaintMedia Portfolio</p>
+          <h2 id="selected-work-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Επιλεγμένα έργα." : "Selected projects."}</h2>
+        </div>
+        <div className="saint-project-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" ref={node => {
+          if (!node || node.dataset.observed) return;
+          node.dataset.observed = "true";
+          if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              node.dataset.revealed = "true";
+              observer.disconnect();
+            }
+          }, { threshold: 0.1 });
+          observer.observe(node);
+        }}>
+          {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block min-w-0 overflow-hidden rounded-xl border border-white/10 bg-white/[.04] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
+            <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-3 py-3"><span className="h-2 w-2 rounded-full bg-[#ff5f57]"/><span className="h-2 w-2 rounded-full bg-[#febc2e]"/><span className="h-2 w-2 rounded-full bg-[#28c840]"/><span className="ml-2 text-[10px] text-white/55 truncate">{site.domain}</span></div>
+            <ProjectThumbnail domain={site.domain} name={site.name}/>
+            <div className="flex items-center justify-between gap-2 p-4 border-t border-white/10"><div className="min-w-0"><span className="block text-sm font-medium text-white/90 truncate">{site.name}</span><span className="block mt-1 text-[11px] text-white/45 truncate">{site.domain}</span></div><span className="text-sm text-white/70 group-hover:translate-x-1 transition-transform">↗</span></div>
+          </a>)}
         </div>
       </div>
     </section>
@@ -166,7 +185,7 @@ const Index = () => {
 
           <main className="flex-1 pt-20 md:pt-24">
             <Hero />
-            <ProjectMarquee />
+            <SelectedProjects />
 
             {/* Packages */}
             <AnimatedSection>
