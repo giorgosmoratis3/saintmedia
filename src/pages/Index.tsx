@@ -64,11 +64,11 @@ const ServicesWaveMarquee = () => {
         .sm-wave-layer-1 { fill:#ffffff; opacity:.52; animation-direction:reverse; animation-delay:-2s; }
         .sm-wave-layer-2 { animation-delay:-3s; }
         .sm-wave-bottom .sm-wave-layer { animation-direction:reverse; }
-        .sm-wave-panel { position:relative; z-index:1; background:var(--sm-wave); text-align:center; padding:15px 20px; }
-        .sm-wave-panel h2 { color:#111111; font-size:clamp(20px,2.4vw,30px); line-height:1.2; font-weight:700; letter-spacing:-.025em; margin:0 0 6px; }
-        .sm-wave-panel p { color:#444444; font-size:13px; line-height:1.5; margin:0 auto; max-width:650px; }
+        .sm-wave-panel { position:relative; z-index:1; background:var(--sm-wave); text-align:center; padding:24px 24px; }
+        .sm-wave-panel h2 { color:#111111; font-size:clamp(27px,4vw,48px); line-height:1.12; font-weight:800; letter-spacing:-.04em; margin:0 0 12px; }
+        .sm-wave-panel p { color:#444444; font-size:clamp(14px,1.5vw,19px); font-weight:500; line-height:1.5; margin:0 auto; max-width:820px; }
         @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-        @media(max-width:767px) { .sm-wave-marquee { padding:28px 0; } .sm-wave-edge { height:30px; } .sm-wave-panel { padding:12px 16px; } .sm-wave-panel p { font-size:12px; } }
+        @media(max-width:767px) { .sm-wave-marquee { padding:28px 0; } .sm-wave-edge { height:30px; } .sm-wave-panel { padding:18px 20px; } .sm-wave-panel p { font-size:14px; } }
         @media(prefers-reduced-motion:reduce) { .sm-wave-layer { animation:none; } }
       `}</style>
       {edge(false)}
