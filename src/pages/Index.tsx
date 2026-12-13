@@ -49,7 +49,7 @@ const TechnologyMarquee = ({ business = false }: { business?: boolean }) => {
   const { language } = useLanguage();
   const labels = business ? (language === "el" ? ["ΣΧΕΔΙΑΣΜΕΝΟ ΓΥΡΩ ΑΠΟ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ", "ΑΠΟ ΤΗΝ ΙΔΕΑ ΣΤΗΝ ΥΛΟΠΟΙΗΣΗ", "ΨΗΦΙΑΚΕΣ ΛΥΣΕΙΣ ΠΟΥ ΕΞΕΛΙΣΣΟΝΤΑΙ ΜΑΖΙ ΣΟΥ"] : ["BUILT AROUND YOUR BUSINESS", "FROM THE FIRST IDEA TO LAUNCH", "DIGITAL SOLUTIONS THAT GROW WITH YOUR BUSINESS"]) : (language === "el" ? ["Η ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ. Ο ΤΡΟΠΟΣ ΣΟΥ.", "BUILT WITH SAINT", "ΕΥΕΛΙΞΙΑ ΣΤΟΝ ΣΧΕΔΙΑΣΜΟ"] : ["YOUR BRAND. YOUR WAY.", "BUILT WITH SAINT", "FLEXIBLE BY DESIGN"]);
   return (
-    <section className="sm-tech-marquee" aria-label={labels.join(" — ")}>
+    <section className={`sm-tech-marquee ${business ? "sm-business-marquee" : ""}`} aria-label={labels.join(" — ")}>
       <style>{`
         .sm-home-packages > section { padding-top:80px; padding-bottom:40px; }
         .sm-home-packages > section > .section-padding { padding-top:0; padding-bottom:0; }
@@ -58,6 +58,7 @@ const TechnologyMarquee = ({ business = false }: { business?: boolean }) => {
         .sm-tech-marquee { position:relative; isolation:isolate; overflow:hidden; padding:24px 0; color:#fafafa; }
         .sm-tech-marquee-window { position:relative; overflow:hidden; background:#292929; padding:15px 0; }
         .sm-tech-marquee-track { display:flex; width:max-content; animation:sm-tech-marquee-scroll 32s linear infinite; }
+        .sm-business-marquee .sm-tech-marquee-track { animation-duration:65s; }
         .sm-tech-marquee-group { display:flex; flex:none; gap:64px; padding-right:64px; white-space:nowrap; font-size:15px; line-height:1.2; font-weight:700; }
         .sm-tech-marquee-edge { position:absolute; left:0; right:0; top:0; height:26px; overflow:hidden; pointer-events:none; color:#292929; }
         .sm-tech-marquee-edge.bottom { top:auto; bottom:0; transform:rotate(180deg); }
