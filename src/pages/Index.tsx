@@ -75,7 +75,7 @@ const SelectedProjects = () => {
         .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; }
         @media (prefers-reduced-motion: reduce) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:none; } }
       `}</style>
-      <div className="mx-auto max-w-[1120px] px-5 md:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
         <div className="mb-8 md:mb-10">
           <p className="text-[11px] uppercase tracking-[.2em] text-white/45">SaintMedia Portfolio</p>
           <h2 id="selected-work-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Επιλεγμένα έργα." : "Selected projects."}</h2>
@@ -84,16 +84,18 @@ const SelectedProjects = () => {
           const track = event.currentTarget;
           const first = track.firstElementChild as HTMLElement | null;
           if (!first) return;
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
           const closest = Array.from(track.children).reduce((best, card, index) => {
-            const distance = Math.abs((card as HTMLElement).offsetLeft - first.offsetLeft - track.scrollLeft);
-            return distance < best.distance ? {index,distance} : best;
+            const target = Math.min(maxScroll, (card as HTMLElement).offsetLeft - first.offsetLeft);
+            const distance = Math.abs(target - track.scrollLeft);
+            return distance < best.distance || (distance === best.distance && maxScroll > 0 && track.scrollLeft >= maxScroll - 2) ? {index,distance} : best;
           }, {index:0,distance:Infinity});
           setActive(closest.index);
         }}>
-          {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block w-full min-w-0 shrink-0 basis-full snap-start overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
+          {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block w-full min-w-0 shrink-0 basis-full snap-start md:w-[320px] md:basis-[320px] lg:w-[360px] lg:basis-[360px] overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
             <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-5 py-3.5"><span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"/><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"/><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]"/><span className="ml-2 text-xs text-white/60 truncate">{site.domain}</span></div>
             <ProjectThumbnail domain={site.domain} name={site.name}/>
-            <div className="flex items-center justify-between gap-4 p-5 md:p-6 border-t border-white/10"><div className="min-w-0"><span className="block text-xl md:text-2xl font-semibold tracking-tight text-white/90 truncate">{site.name}</span><span className="block mt-1 text-sm text-white/50 truncate">{site.domain}</span></div><span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#fafafa] text-[#0a0a0a] px-3 py-2 text-xs group-hover:bg-[#dedee8] transition-colors">{el ? "Προβολή" : "View website"}</span></div>
+            <div className="flex items-center justify-between gap-3 p-4 border-t border-white/10"><div className="min-w-0"><span className="block text-lg font-semibold tracking-tight text-white/90 truncate">{site.name}</span><span className="block mt-1 text-sm text-white/50 truncate">{site.domain}</span></div><span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#fafafa] text-[#0a0a0a] px-3 py-2 text-xs group-hover:bg-[#dedee8] transition-colors">{el ? "Προβολή" : "View website"}</span></div>
           </a>)}
         </div>
         <div className="mt-4 flex items-center justify-center gap-2" aria-label={el ? "Επιλογή έργου" : "Select project"}>
