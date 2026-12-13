@@ -232,8 +232,8 @@ const Index = () => {
             </AnimatedSection>
 
             {/* Discreet built-with line */}
-            <div className="text-center py-6">
-              <p className="text-[11px] md:text-xs text-white/35 tracking-wider uppercase">
+            <div className="text-center py-3 md:py-4">
+              <p className="text-[9px] md:text-[10px] leading-tight text-white/35 tracking-wider uppercase">
                 Built with Saint Systems
               </p>
             </div>
