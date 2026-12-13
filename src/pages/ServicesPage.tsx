@@ -1,7 +1,9 @@
 import PageLayout from "@/components/PageLayout";
 import { useLanguage } from "@/contexts/language-context";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Handshake, Settings, CheckCircle2, Rocket } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const HowItWorksPage = () => {
   const { language } = useLanguage();
@@ -17,10 +19,65 @@ const HowItWorksPage = () => {
     ["03","Build and test","We develop the project and check the user experience and core functionality."],
     ["04","Deliver and plan ahead","We deliver the project and discuss ongoing support and future improvements."],
   ];
-  return <PageLayout><section className="container-max section-padding text-white">
-    <div className="max-w-2xl mb-10"><p className="text-xs uppercase tracking-widest text-white/45">SaintMedia Studio</p><h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">{el ? "Πώς συνεργαζόμαστε." : "How we work."}</h1><p className="mt-4 text-white/60">{el ? "Μια ξεκάθαρη διαδικασία από την πρώτη συζήτηση μέχρι την παράδοση." : "A clear process from the first conversation to project delivery."}</p></div>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{steps.map(([n,title,copy]) => <article key={n} className="rounded-2xl border border-white/10 bg-white/[.05] p-6 md:p-8"><span className="font-mono text-sm text-white/40">{n}</span><h2 className="mt-4 text-xl font-semibold">{title}</h2><p className="mt-3 text-white/60 leading-relaxed">{copy}</p></article>)}</div>
-    <Link to="/contact" className="mt-8 inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] text-[#0a0a0a] hover:bg-[#dedee8] transition-colors">{el ? "Ξεκίνα το project σου" : "Start your project"} <ArrowRight size={15}/></Link>
-  </section></PageLayout>;
+  const icons = [Handshake, Settings, CheckCircle2, Rocket];
+  return (
+    <PageLayout>
+      <section className="py-16 md:py-24 px-4 md:px-6">
+        <div className="container-max max-w-5xl mx-auto">
+          <AnimatedSection>
+            <div className="text-center mb-12 md:mb-16">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-3 bg-white/10 border border-white/20">
+                <span className="text-sm font-medium text-background/80">SaintMedia Studio</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl font-bold text-background mb-4">{el ? "Πώς συνεργαζόμαστε." : "How we work."}</h1>
+              <p className="text-lg md:text-xl text-background/70 max-w-2xl mx-auto">{el ? "Μια ξεκάθαρη διαδικασία από την πρώτη συζήτηση μέχρι την παράδοση." : "A clear process from the first conversation to project delivery."}</p>
+            </div>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1}>
+            <div className="mb-12 md:mb-16">
+              <h2 className="text-2xl md:text-3xl font-bold text-background text-center mb-10">{el ? "Η διαδικασία μας" : "Our process"}</h2>
+              <div className="relative">
+                <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-background/20 -translate-x-1/2" />
+                <div className="space-y-6 md:space-y-0">
+                  {steps.map(([n, title, copy], index) => {
+                    const Icon = icons[index];
+                    const left = index % 2 === 0;
+                    return (
+                      <div key={n} className={`relative md:flex md:items-center md:gap-8 ${left ? "md:flex-row" : "md:flex-row-reverse"}`}>
+                        <div className={`md:w-[calc(50%_-_2rem)] ${left ? "md:text-right" : "md:text-left"}`}>
+                          <Card className="border-white/[.12] bg-gradient-to-br from-white/10 to-white/[.03] backdrop-blur-md transition-transform duration-300 hover:scale-[1.02]">
+                            <CardContent className="p-5 md:p-6">
+                              <div className={`flex items-start gap-4 ${left ? "md:flex-row-reverse" : ""}`}>
+                                <div className="p-3 rounded-xl shrink-0 bg-white/5 border border-white/10"><Icon className="w-5 h-5 text-background/40" /></div>
+                                <div className="flex-1"><h3 className="text-lg font-semibold text-background mb-2">{title}</h3><p className="text-sm text-background/70 leading-relaxed">{copy}</p></div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full items-center justify-center text-sm font-bold text-background/60 bg-[#191919] border border-white/15">{index + 1}</div>
+                        <div className="md:hidden absolute -left-2 top-5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-background/60 bg-[#191919] border border-white/15">{index + 1}</div>
+                        <div className="hidden md:block md:w-[calc(50%_-_2rem)]" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </AnimatedSection>
+          <AnimatedSection delay={0.2}>
+            <div className="text-center">
+              <Card className="inline-block border-white/[.12] bg-gradient-to-br from-white/10 to-white/[.03] backdrop-blur-md">
+                <CardContent className="p-6 md:p-8">
+                  <h3 className="text-xl font-semibold text-background mb-3">{el ? "Έτοιμος να ξεκινήσεις;" : "Ready to get started?"}</h3>
+                  <p className="text-background/70 mb-6">{el ? "Πες μας τι χρειάζεσαι." : "Tell us what you need."}</p>
+                  <Link to="/contact" className="inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-white bg-[#fafafa] px-[14px] py-2.5 text-[13px] text-[#0a0a0a] hover:bg-[#e5e5e5] transition-colors">{el ? "Ξεκίνα το project σου" : "Start your project"} <ArrowRight size={15}/></Link>
+                </CardContent>
+              </Card>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+    </PageLayout>
+  );
 };
 export default HowItWorksPage;
