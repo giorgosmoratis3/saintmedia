@@ -225,16 +225,17 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
         </div>
 
         {/* Dots */}
-        <div className="flex items-center justify-center gap-3 mt-3">
+        <div className="flex items-center justify-center gap-1 mt-2">
           {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`transition-all duration-300 rounded-full ${
-                i === current ? "w-8 h-2 bg-primary" : "w-2 h-2 bg-white/30 hover:bg-white/50"
-              }`}
+              className="flex h-7 min-w-5 items-center justify-center px-1"
+              aria-current={i === current ? "true" : undefined}
               aria-label={`Slide ${i + 1}`}
-            />
+            >
+              <span className={`h-1 rounded-full transition-all duration-300 ${i === current ? "w-4 bg-primary" : "w-1 bg-white/30 hover:bg-white/50"}`} />
+            </button>
           ))}
         </div>
       </div>
