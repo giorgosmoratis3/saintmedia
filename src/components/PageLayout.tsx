@@ -37,9 +37,9 @@ const PageLayout = ({ children, showFooter = true }: PageLayoutProps) => {
 
   return (
     <SidebarProvider defaultOpen={false}>
-      <div className="min-h-screen flex w-full" style={{ background: "var(--gradient-hero)" }}>
+      <div className="min-h-screen flex w-full min-w-0 max-w-full overflow-x-clip" style={{ background: "var(--gradient-hero)" }}>
         <AppSidebar />
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-w-0 max-w-full flex flex-col">
           {/* Header */}
           <header
             className={`fixed left-1/2 -translate-x-1/2 z-50 mx-auto rounded-2xl transition-all duration-500 ease-out ${
