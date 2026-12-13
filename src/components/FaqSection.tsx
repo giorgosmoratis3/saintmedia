@@ -1,48 +1,28 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/contexts/language-context";
 
 const FaqSection = () => {
   const { t, language } = useLanguage();
 
   return (
-    <section className="py-16 md:py-24 px-4 md:px-8 mb-16" key={language}>
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12 md:mb-16">
-          <p className="text-xs md:text-sm font-semibold tracking-[0.2em] text-white/60 uppercase mb-4">
-            {t.faq.eyebrow}
-          </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-            {t.faq.title}
-          </h2>
-        </div>
-
-        <div
-          className="rounded-3xl p-2 md:p-4"
-          style={{
-            background: "linear-gradient(135deg, hsl(0 0% 100% / 0.06) 0%, hsl(0 0% 100% / 0.02) 100%)",
-            backdropFilter: "blur(20px) saturate(150%)",
-            WebkitBackdropFilter: "blur(20px) saturate(150%)",
-            border: "1px solid hsl(0 0% 100% / 0.1)",
-            boxShadow: "0 8px 32px hsl(0 0% 0% / 0.2), inset 0 1px 0 hsl(0 0% 100% / 0.05)",
-          }}
-        >
-          <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
-            {t.faq.items.map((item, idx) => (
-              <AccordionItem
-                key={idx}
-                value={`item-${idx}`}
-                className="border-b border-white/10 last:border-b-0 px-4 md:px-6"
-              >
-                <AccordionTrigger className="text-white text-left text-base md:text-lg font-medium hover:no-underline py-5 [&>svg]:text-white/70 [&>svg]:h-5 [&>svg]:w-5">
-                  {item.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-white/70 text-sm md:text-base leading-relaxed whitespace-pre-line pb-6">
-                  {item.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+    <section className="py-10 min-[701px]:py-[54px] text-white" key={language} aria-labelledby="faq-heading">
+      <div className="mx-auto w-[calc(100%_-_32px)] min-[701px]:w-[calc(100%_-_48px)] max-w-[760px]">
+        <h2 id="faq-heading" className="mb-7 min-[701px]:mb-[42px] text-center text-[34px] min-[701px]:text-[40px] font-bold leading-[1.15] tracking-normal">
+          {t.faq.title}
+        </h2>
+        {t.faq.items.map((item, idx) => (
+          <details key={idx} className="group border-b border-white/20">
+            <summary className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-4 min-[701px]:gap-6 px-2 min-[701px]:px-2.5 py-[17px] text-[15px] min-[701px]:text-base font-bold leading-[1.35] hover:bg-white/5 hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
+              <span>{item.q}</span>
+              <span aria-hidden="true" className="w-3 shrink-0 text-center font-light text-[21px] leading-none">
+                <span className="group-open:hidden">+</span>
+                <span className="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <div className="px-2 min-[701px]:px-2.5 pb-[18px] text-sm font-normal leading-[1.65] text-white/70 whitespace-pre-line">
+              {item.a}
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );
