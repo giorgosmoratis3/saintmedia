@@ -8,7 +8,7 @@ export default defineTool({
   title: "Subscribe to newsletter",
   description: "Subscribe an email address to the SaintMedia newsletter.",
   inputSchema: {
-    email: z.string().email().describe("Email address to subscribe."),
+    email: z.string().trim().email().max(254).describe("Email address to subscribe."),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async ({ email }) => {
@@ -19,9 +19,9 @@ export default defineTool({
     );
     const { error } = await supabase
       .from("newsletter_subscribers")
-      .insert({ email });
+      .insert({ email: email.toLowerCase() });
     if (error && !/duplicate|unique/i.test(error.message)) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
+      return { content: [{ type: "text", text: "Unable to subscribe." }], isError: true };
     }
     return {
       content: [{ type: "text", text: `Subscribed ${email} to the SaintMedia newsletter.` }],
