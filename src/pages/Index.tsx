@@ -100,6 +100,32 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
   );
 };
 
+const TechnologyMarquee = () => {
+  const { language } = useLanguage();
+  const labels = language === "el" ? ["Η ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ. Ο ΤΡΟΠΟΣ ΣΟΥ.", "BUILT WITH SAINT", "ΕΥΕΛΙΞΙΑ ΣΤΟΝ ΣΧΕΔΙΑΣΜΟ"] : ["YOUR BRAND. YOUR WAY.", "BUILT WITH SAINT", "FLEXIBLE BY DESIGN"];
+  return (
+    <section className="sm-tech-marquee" aria-label={labels.join(" — ")}>
+      <style>{`
+        .sm-tech-marquee { position:relative; isolation:isolate; overflow:hidden; padding:24px 0; color:#fafafa; }
+        .sm-tech-marquee-window { position:relative; overflow:hidden; background:#28282b; padding:15px 0; }
+        .sm-tech-marquee-track { display:flex; width:max-content; animation:sm-tech-marquee-scroll 32s linear infinite; }
+        .sm-tech-marquee-group { display:flex; flex:none; gap:64px; padding-right:64px; white-space:nowrap; font-size:15px; line-height:1.2; font-weight:700; }
+        .sm-tech-marquee-edge { position:absolute; left:0; right:0; top:0; height:26px; overflow:hidden; pointer-events:none; color:#28282b; }
+        .sm-tech-marquee-edge.bottom { top:auto; bottom:0; transform:rotate(180deg); }
+        .sm-tech-marquee-edge svg { display:block; width:150%; height:100%; fill:currentColor; }
+        .sm-tech-marquee-edge .front { animation:sm-tech-edge 9s linear infinite; }
+        .sm-tech-marquee-edge .back { opacity:.35; animation:sm-tech-edge 14s linear reverse infinite; }
+        @keyframes sm-tech-marquee-scroll { to { transform:translateX(-50%); } }
+        @keyframes sm-tech-edge { to { transform:translateX(-720px); } }
+        @media(max-width:767px) { .sm-tech-marquee { padding:17px 0; } .sm-tech-marquee-edge { height:19px; } .sm-tech-marquee-window { padding:12px 0; } .sm-tech-marquee-group { font-size:13px; gap:40px; padding-right:40px; } }
+        @media(prefers-reduced-motion:reduce) { .sm-tech-marquee-track,.sm-tech-marquee-edge .front,.sm-tech-marquee-edge .back { animation:none; } .sm-tech-marquee-window { overflow-x:auto; } .sm-tech-marquee-group:nth-child(2) { display:none; } }
+      `}</style>
+      {[false,true].map(bottom => <div key={String(bottom)} aria-hidden="true" className={`sm-tech-marquee-edge ${bottom ? "bottom" : ""}`}><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><g className="back"><path d="M0 35Q180 5 360 35T720 35T1080 35T1440 35T1800 35T2160 35V80H0Z"/></g><g className="front"><path d="M0 48Q180 78 360 48T720 48T1080 48T1440 48T1800 48T2160 48V80H0Z"/></g></svg></div>)}
+      <div className="sm-tech-marquee-window"><div aria-hidden="true" className="sm-tech-marquee-track">{[0,1].map(group => <div key={group} className="sm-tech-marquee-group">{[...labels,...labels,...labels,...labels].map((label,i)=><span key={i}>{label}</span>)}</div>)}</div></div>
+    </section>
+  );
+};
+
 const SelectedProjects = () => {
   const { language } = useLanguage();
   const el = language === "el";
@@ -285,7 +311,7 @@ const Index = () => {
               </div>
             </AnimatedSection>
 
-            <ServicesWaveMarquee tools />
+            <TechnologyMarquee />
 
             {/* Tools Logos */}
             <AnimatedSection>
