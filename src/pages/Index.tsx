@@ -149,14 +149,14 @@ const ServiceComparison = () => {
   const { language } = useLanguage();
   const el = language === "el";
   const rows: [string, number][] = el ? [
-    ["Managed Hosting", 57],
+    ["Managed Hosting", 47],
     ["Συντήρηση ιστοσελίδας", 39],
     ["SEO & παρακολούθηση", 69],
     ["E-Commerce Integrations", 49],
     ["AI Chatbots", 59],
     ["AI Automations", 79],
   ] : [
-    ["Managed Hosting", 57],
+    ["Managed Hosting", 47],
     ["Website Maintenance", 39],
     ["SEO & Monitoring", 69],
     ["E-Commerce Integrations", 49],
