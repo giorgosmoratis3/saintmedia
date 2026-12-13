@@ -433,21 +433,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div className="relative mx-auto mt-12 md:mt-20 lg:mt-24 max-w-7xl overflow-hidden rounded-[12px] border border-white/15 bg-[#202020]">
-        <div className="relative flex min-h-[45px] items-center justify-between border-b border-white/10 bg-[#2b2b2b] px-4 md:px-5">
-          <div className="flex items-center gap-[7px]" aria-hidden="true"><span className="h-3 w-3 rounded-full bg-[#ff5f57]"/><span className="h-3 w-3 rounded-full bg-[#febc2e]"/><span className="h-3 w-3 rounded-full bg-[#28c840]"/></div>
-          <span className="absolute left-1/2 -translate-x-1/2 text-xs font-medium text-white/65 whitespace-nowrap">SaintMedia — Workflow</span>
-        </div>
-        <div className="p-5 md:p-7">
-          <h2 className="text-xl md:text-2xl font-semibold tracking-tight">{el ? "Από την ιδέα στην υλοποίηση." : "From idea to execution."}</h2>
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {(el ? [["01","Σχεδιασμός","Συζητάμε τις ανάγκες και τους στόχους σου."],["02","Υλοποίηση","Αναπτύσσουμε τη λύση για την επιχείρησή σου."],["03","Παράδοση","Παραδίδουμε το έργο και οργανώνουμε τα επόμενα βήματα."]] : [["01","Discover","We discuss your needs and goals."],["02","Build","We develop the solution for your business."],["03","Launch","We deliver your project and plan the next steps."]]).map(([number,title,description]) => (
-              <div key={number} className="rounded-[10px] border border-white/10 bg-white/[.035] p-4 md:p-5"><span className="text-xs font-mono text-white/40">{number}</span><h3 className="mt-3 text-base font-semibold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-white/55">{description}</p></div>
-            ))}
-          </div>
-          <Link to="/how-it-works" className="mt-5 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">{el ? "Πώς λειτουργεί" : "How it works"} <ArrowRight size={14}/></Link>
-        </div>
-      </div>
       <CollaborationRequestModal isOpen={modalOpen} onClose={() => setModalOpen(false)} serviceType={modalServiceType} />
       <CardDetailModal isOpen={!!detail} onClose={() => setDetail(null)} detail={detail} onRequest={openCollaborationModal} />
     </section>
