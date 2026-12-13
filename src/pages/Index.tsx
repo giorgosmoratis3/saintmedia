@@ -169,7 +169,10 @@ const ServiceComparison = () => {
         .sm-compare-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(28px,4vw,60px); max-width:1200px; margin:auto; }
         .sm-compare-copy { text-align:center; min-width:0; }
         .sm-compare-copy h2 { font-size:clamp(1.75rem,3.3vw,3rem); font-weight:700; letter-spacing:-.025em; line-height:1.13; color:#fafafa; margin:0; }
-        .sm-compare-copy h2 .sm-compare-amount { display:block; color:#fafafa; margin-top:8px; line-height:1.13; white-space:nowrap; }
+        .sm-savings-title { display:flex; flex-direction:column; align-items:center; gap:4px; text-wrap:balance; }
+        .sm-savings-line { display:block; max-width:100%; line-height:1.13; }
+        .sm-savings-line:nth-of-type(2) { font-size:1.24em; }
+        @media(max-width:767px) { .sm-savings-title { gap:3px; } .sm-savings-line { overflow-wrap:normal; } }
         .sm-compare-copy p { margin:22px auto 0; max-width:440px; font-size:15px; line-height:1.65; color:#b5b5b5; }
         .sm-compare { --feature:51%; --highlight:18%; position:relative; isolation:isolate; width:100%; min-width:0; max-width:620px; margin:auto; padding:0 0 32px; }
         .sm-compare::before { content:""; position:absolute; z-index:-1; left:var(--feature); width:var(--highlight); top:0; bottom:0; background:#414141; border-radius:28px; box-shadow:0 10px 24px #0002; }
@@ -195,7 +198,7 @@ const ServiceComparison = () => {
       `}</style>
       <div className="sm-compare-layout">
         <div className="sm-compare-copy">
-          <h2>{el ? "ΜΕΙΩΣΕ ΤΑ ΚΟΣΤΗ" : "SAVE"}<span className="sm-compare-amount">{el ? "ΜΕΧΡΙ " : "UP TO "}<span className="hero-shimmer-red !inline motion-reduce:animate-none">€342</span><br/>{el ? "ΤΟΝ ΜΗΝΑ" : "PER MONTH"}</span></h2>
+          <h2 className="sm-savings-title"><span className="sm-savings-line">{el ? "ΕΞΟΙΚΟΝΟΜΗΣΕ ΕΩΣ" : "SAVE UP TO"}</span>{" "}<span className="sm-savings-line"><span className="hero-shimmer-red motion-reduce:animate-none">€342</span></span>{" "}<span className="sm-savings-line">{el ? "ΤΟΝ ΜΗΝΑ" : "PER MONTH"}</span></h2>
           <p>{el ? "Αντικατάστησε τις ξεχωριστές συνδρομές με μία ολοκληρωμένη ψηφιακή λύση." : "Replace separate service subscriptions with one tailored digital solution."}</p>
         </div>
         <div className="min-w-0"><div className="sm-compare">
@@ -205,7 +208,7 @@ const ServiceComparison = () => {
           <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-7 md:w-7" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p className="mx-auto mt-1 max-w-[500px] text-center text-[10px] leading-relaxed text-white/40">{el ? "Τα €342 είναι το ενδεικτικό σύνολο ξεχωριστών μηνιαίων υπηρεσιών, όχι εγγυημένη εξοικονόμηση. Η πραγματική εξοικονόμηση εξαρτάται από το πακέτο και τις χρεώσεις." : "€342 is the illustrative total of separate monthly services, not guaranteed savings. Actual savings depend on your package and ongoing costs."}</p></div></div>
+      <p className="mx-auto mt-1 max-w-[500px] text-center text-[10px] leading-relaxed text-white/40">{el ? "Ενδεικτική σύγκριση κόστους. Η εξοικονόμηση εξαρτάται από το πακέτο." : "Illustrative cost comparison. Savings vary by package."}</p></div></div>
     </section>
   );
 };
