@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Hero from "@/components/Hero";
 import LoadingScreen from "@/components/LoadingScreen";
 import Footer from "@/components/Footer";
@@ -45,11 +45,33 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
 const SelectedProjects = () => {
   const { language } = useLanguage();
   const el = language === "el";
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+    const card = track?.children[index] as HTMLElement | undefined;
+    if (!track || !card) return;
+    const left = card.offsetLeft - (track.firstElementChild as HTMLElement).offsetLeft;
+    track.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  useEffect(() => {
+    const node = trackRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        node.dataset.revealed = "true";
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section id="projects" aria-labelledby="selected-work-title" className="relative overflow-hidden py-12 md:py-20 text-white">
       <style>{`
         @keyframes saint-project-reveal { from { opacity:0; transform:translateX(64px) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
         .saint-project-card { opacity:1; }
+        @media (max-width:767px) { .saint-project-grid { scrollbar-width:none; } .saint-project-grid::-webkit-scrollbar { display:none; } .saint-project-grid[data-revealed="true"] .saint-project-card { animation-name:none !important; } }
         .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; }
         @media (prefers-reduced-motion: reduce) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:none; } }
       `}</style>
@@ -58,23 +80,25 @@ const SelectedProjects = () => {
           <p className="text-[11px] uppercase tracking-[.2em] text-white/45">SaintMedia Portfolio</p>
           <h2 id="selected-work-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Επιλεγμένα έργα." : "Selected projects."}</h2>
         </div>
-        <div className="saint-project-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" ref={node => {
-          if (!node || node.dataset.observed) return;
-          node.dataset.observed = "true";
-          if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-              node.dataset.revealed = "true";
-              observer.disconnect();
-            }
-          }, { threshold: 0.1 });
-          observer.observe(node);
+        <div ref={trackRef} className="saint-project-grid relative flex w-full min-w-0 max-w-full gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-3 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:gap-8" onScroll={event => {
+          const track = event.currentTarget;
+          if (window.matchMedia("(min-width:768px)").matches) return;
+          const first = track.firstElementChild as HTMLElement | null;
+          if (!first) return;
+          const closest = Array.from(track.children).reduce((best, card, index) => {
+            const distance = Math.abs((card as HTMLElement).offsetLeft - first.offsetLeft - track.scrollLeft);
+            return distance < best.distance ? {index,distance} : best;
+          }, {index:0,distance:Infinity});
+          setActive(closest.index);
         }}>
-          {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
+          {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block w-full min-w-0 shrink-0 basis-full snap-start md:w-auto md:shrink md:basis-auto overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
             <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-5 py-3.5"><span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"/><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"/><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]"/><span className="ml-2 text-xs text-white/60 truncate">{site.domain}</span></div>
             <ProjectThumbnail domain={site.domain} name={site.name}/>
-            <div className="flex items-center justify-between gap-4 p-5 md:p-6 border-t border-white/10"><div className="min-w-0"><span className="block text-xl md:text-2xl font-semibold tracking-tight text-white/90 truncate">{site.name}</span><span className="block mt-1 text-sm text-white/50 truncate">{site.domain}</span></div><span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#fafafa] text-[#0a0a0a] px-3 py-2 text-xs group-hover:bg-[#dedee8] transition-colors">{el ? "Προβολή" : "View website"} ↗</span></div>
+            <div className="flex items-center justify-between gap-4 p-5 md:p-6 border-t border-white/10"><div className="min-w-0"><span className="block text-xl md:text-2xl font-semibold tracking-tight text-white/90 truncate">{site.name}</span><span className="block mt-1 text-sm text-white/50 truncate">{site.domain}</span></div><span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#fafafa] text-[#0a0a0a] px-3 py-2 text-xs group-hover:bg-[#dedee8] transition-colors">{el ? "Προβολή" : "View website"}</span></div>
           </a>)}
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-2 md:hidden" aria-label={el ? "Επιλογή έργου" : "Select project"}>
+          {projectSites.map((site,index) => <button key={site.domain} type="button" onClick={() => goTo(index)} aria-label={site.name} aria-current={active === index ? "true" : undefined} className="flex h-7 min-w-7 items-center justify-center"><span className={`h-1.5 rounded-full transition-all ${active === index ? "w-6 bg-white" : "w-1.5 bg-white/30"}`}/></button>)}
         </div>
       </div>
     </section>
