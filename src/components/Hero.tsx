@@ -429,23 +429,49 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/[.12] bg-white/[.04] backdrop-blur-xl">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 md:px-6">
-          <div className="flex items-center gap-2"><span className="flex gap-1" aria-hidden="true"><i className="h-1.5 w-1.5 rounded-full bg-white/25"/><i className="h-1.5 w-1.5 rounded-full bg-white/25"/><i className="h-1.5 w-1.5 rounded-full bg-white/25"/></span><span className="text-[11px] tracking-wide text-white/65 font-medium">SAINTMEDIA / {el ? "ΨΗΦΙΑΚΕΣ ΛΥΣΕΙΣ" : "DIGITAL SOLUTIONS"}</span></div>
-          <Link to="/services" className="text-xs text-white/60 hover:text-white">{el ? "Όλες οι υπηρεσίες" : "All services"} ↗</Link>
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[12px] border border-white/15 bg-[#202020] shadow-[0_20px_65px_rgba(0,0,0,.24)]">
+        {/* macOS-style decorative window chrome */}
+        <div className="relative flex min-h-[45px] items-center justify-between gap-3 border-b border-white/10 bg-[#2b2b2b] px-4 md:px-5">
+          <div className="flex items-center gap-[7px] shrink-0" aria-hidden="true">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57] border border-black/10"/>
+            <span className="h-3 w-3 rounded-full bg-[#febc2e] border border-black/10"/>
+            <span className="h-3 w-3 rounded-full bg-[#28c840] border border-black/10"/>
+          </div>
+          <span className="hidden sm:block absolute left-1/2 -translate-x-1/2 text-[12px] font-medium text-white/65 whitespace-nowrap">SaintMedia — {el ? "Ψηφιακές λύσεις" : "Digital Solutions"}</span>
+          <span className="sm:hidden text-[11px] font-medium text-white/65 truncate">SaintMedia</span>
+          <Link to="/services" className="ml-auto shrink-0 text-[11px] text-white/55 hover:text-white transition-colors">{el ? "Υπηρεσίες" : "All services"} ↗</Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-          {[
-            {title:"Web Development", description:el ? "Ιστοσελίδες για την επιχείρησή σου." : "Websites for your business.", icon:<img src={wordpressLogo} alt="" className="w-7 h-7 object-contain"/>, to:"/website-setup"},
-            {title:"E-Commerce", description:el ? "Δημιουργία e-shop με Shopify." : "Build your Shopify store.", icon:<img src={shopifyLogo} alt="" className="w-7 h-7 object-contain"/>, to:"/eshop-setup"},
-            {title:"AI Automation", description:el ? "AI workflows και έξυπνοι βοηθοί." : "AI workflows and smart assistants.", icon:<img src={n8nLogo} alt="" className="w-7 h-7 object-contain"/>, to:"/services"},
-          ].map(item => (
-            <Link key={item.title} to={item.to} className="group flex items-center gap-3 p-4 md:p-5 hover:bg-white/5 transition-colors">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">{item.icon}</span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-medium text-white">{item.title}</span><span className="block mt-1 text-xs text-white/55">{item.description}</span></span>
-              <ArrowRight size={14} className="shrink-0 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all"/>
-            </Link>
-          ))}
+        <div className="p-4 sm:p-5 md:p-7 bg-gradient-to-b from-white/[.025] to-transparent">
+          <div className="mb-5 md:mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-[.16em] font-medium text-white/40">SaintMedia Studio</p>
+              <h2 className="mt-1.5 text-xl md:text-2xl tracking-tight font-semibold text-white">{el ? "Τι μπορούμε να δημιουργήσουμε μαζί" : "What we can build together"}</h2>
+            </div>
+            <span className="hidden md:block text-[11px] text-white/40">{el ? "Επίλεξε μια υπηρεσία" : "Select a service"}</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              {title:"Web Development", description:el ? "Ιστοσελίδες για την επιχείρησή σου." : "Websites for your business.", label:"WordPress", icon:<img src={wordpressLogo} alt="" className="w-8 h-8 object-contain"/>, to:"/website-setup"},
+              {title:"E-Commerce", description:el ? "Δημιουργία e-shop με Shopify." : "Build your Shopify store.", label:"Shopify", icon:<img src={shopifyLogo} alt="" className="w-8 h-8 object-contain"/>, to:"/eshop-setup"},
+              {title:"AI Automation", description:el ? "AI workflows και έξυπνοι βοηθοί." : "AI workflows and smart assistants.", label:"n8n · AI", icon:<img src={n8nLogo} alt="" className="w-8 h-8 object-contain"/>, to:"/services"},
+            ].map((item, index) => (
+              <Link key={item.title} to={item.to} className="group relative flex flex-col min-w-0 rounded-[10px] border border-white/10 bg-white/[.035] p-4 md:p-5 hover:bg-white/[.075] hover:border-white/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60">
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-white/[.06] shadow-sm">{item.icon}</span>
+                  <span className="text-[10px] font-mono text-white/30">0{index+1}</span>
+                </div>
+                <span className="block text-base font-semibold text-white">{item.title}</span>
+                <span className="block mt-1.5 text-xs md:text-sm leading-relaxed text-white/55">{item.description}</span>
+                <div className="mt-auto pt-5 flex items-center justify-between gap-2">
+                  <span className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/50">{item.label}</span>
+                  <ArrowRight size={15} className="shrink-0 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all"/>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-white/[.02] px-4 md:px-7 py-2.5 text-[10px] text-white/35">
+          <span>SaintMedia.gr</span><span>{el ? "3 κατηγορίες υπηρεσιών" : "3 service categories"}</span>
         </div>
       </div>
       <CollaborationRequestModal isOpen={modalOpen} onClose={() => setModalOpen(false)} serviceType={modalServiceType} />
