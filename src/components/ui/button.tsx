@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-to-r from-primary to-[hsl(210_100%_55%)] text-primary-foreground hover:opacity-90 hover:scale-[1.03] active:scale-[0.98] shadow-[0_0_30px_hsl(195_100%_50%/0.4)] hover:shadow-[0_0_40px_hsl(195_100%_50%/0.5)]",
+        hero: "inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3] text-[#0a0a0a] hover:bg-[#dedee8] hover:border-[#dedee8] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9da7e3]",
         heroOutline: "border-2 border-foreground/20 bg-foreground/5 text-foreground hover:bg-foreground hover:text-background backdrop-blur-sm",
         glass: "bg-[hsl(0_0%_100%/0.15)] backdrop-blur-xl border border-[hsl(0_0%_100%/0.2)] text-background hover:bg-[hsl(0_0%_100%/0.25)] hover:scale-[1.02] shadow-[0_8px_32px_hsl(0_0%_0%/0.1)]",
       },
@@ -27,6 +27,9 @@ const buttonVariants = cva(
         icon: "h-10 w-10",
       },
     },
+    compoundVariants: [
+      { variant: "hero", className: "h-auto min-h-[38px] rounded-[4px] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3]" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
