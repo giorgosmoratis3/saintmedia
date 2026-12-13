@@ -240,6 +240,25 @@ export type Database = {
         }
         Relationships: []
       }
+      pending_push_events: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+        }
+        Relationships: []
+      }
       portfolio_videos: {
         Row: {
           category: string
@@ -419,6 +438,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_submission_push_events: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+        }[]
+      }
       get_vapid_public_key: {
         Args: Record<PropertyKey, never>
         Returns: string
