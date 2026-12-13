@@ -37,7 +37,7 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
           <span className="text-xs text-white/40">{domain}</span>
         </div>
       ) : (
-        <img src={`https://image.thum.io/get/width/1200/crop/800/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"/>
+        <img src={`https://image.thum.io/get/width/1200/crop/${domain === "saint.software" ? 750 : 800}/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"/>
       )}
     </div>
   );
