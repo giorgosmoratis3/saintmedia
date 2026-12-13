@@ -24,7 +24,7 @@ const projectSites = [
   { domain: "bekeridistravel.gr", name: "Bekeridis Travel" },
   { domain: "fr-xaleplis.gr", name: "FR Xaleplis" },
   { domain: "topatriko-aigio.gr", name: "To Patriko" },
-  { domain: "devving.space", name: "Devving Space" },
+  { domain: "devving.space", name: "devving space" },
   { domain: "csstavrianou.com", name: "CS Stavrianou" },
 ];
 
