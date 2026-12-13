@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import saintmediaLogo from "@/assets/saintmedia-logo-white.png";
 import devvingThumbnailAsset from "@/assets/devving-space-thumbnail.webp.asset.json";
 import { Button } from "@/components/ui/button";
-import { Phone, ArrowRight, Pin } from "lucide-react";
+import { Phone, ArrowRight, Pin, Check } from "lucide-react";
 import CollaborationRequestModal from "@/components/CollaborationRequestModal";
 
 import ToolsLogos from "@/components/ToolsLogos";
@@ -145,6 +145,62 @@ const SelectedProjects = () => {
   );
 };
 
+const ServiceComparison = () => {
+  const { language } = useLanguage();
+  const el = language === "el";
+  const rows = el ? [
+    ["Εξατομικευμένος σχεδιασμός", "Προσαρμογή προτύπου"],
+    ["Responsive σε όλες τις συσκευές", "Ανάλογα με το πρότυπο"],
+    ["Βασικό SEO setup", "Χειροκίνητη ρύθμιση"],
+    ["Shopify & E-Commerce", "Ξεχωριστή εγκατάσταση"],
+    ["AI Automations & Chatbots", "Ξεχωριστά εργαλεία"],
+    ["Σύνδεση με τα εργαλεία σου", "Χειροκίνητες διασυνδέσεις"],
+  ] : [
+    ["Custom website design", "Template customization"],
+    ["Responsive design", "Depends on template"],
+    ["Basic SEO setup", "Manual configuration"],
+    ["Shopify & E-Commerce", "Separate setup"],
+    ["AI Automations & Chatbots", "Separate tools"],
+    ["Tool integrations", "Manual integrations"],
+  ];
+  return (
+    <section aria-labelledby="sm-comparison-title" className="relative py-10 md:py-16 text-white">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
+        <div className="mb-8 md:mb-10">
+          <p className="text-[11px] uppercase tracking-[.2em] text-white/45">{el ? "Η προσέγγισή μας" : "Our approach"}</p>
+          <h2 id="sm-comparison-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Όλα όσα χρειάζεσαι." : "Everything you need."}</h2>
+          <p className="mt-3 max-w-xl text-sm md:text-base text-white/55">{el ? "Σχεδιασμός, ανάπτυξη και αυτοματισμοί, ανάλογα με τις ανάγκες του έργου σου." : "Design, development and automation, tailored to the needs of your project."}</p>
+        </div>
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)]">
+          <table className="w-full table-fixed border-collapse text-left">
+            <colgroup><col className="w-[43%] md:w-[44%]"/><col className="w-[27%] md:w-[26%]"/><col className="w-[30%]"/></colgroup>
+            <thead>
+              <tr className="border-b border-white/10">
+                <th scope="col" className="px-3 py-5 md:px-6 text-xs md:text-sm font-medium text-white/50">{el ? "Δυνατότητες" : "Capabilities"}</th>
+                <th scope="col" className="border-x border-white/15 bg-white/[.09] px-2 py-5 text-center">
+                  <div className="flex flex-col items-center justify-center gap-1 md:flex-row md:gap-2">
+                    <img src={saintmediaLogo} alt="" className="h-7 w-auto md:h-9"/>
+                    <span className="text-xs md:text-base font-bold tracking-tight">SaintMedia</span>
+                  </div>
+                </th>
+                <th scope="col" className="px-2 py-5 md:px-4 text-center text-xs md:text-sm font-semibold text-white/70">{el ? "DIY προσέγγιση" : "DIY approach"}</th>
+              </tr>
+            </thead>
+            <tbody>{rows.map(([feature, alternative]) => (
+              <tr key={feature} className="border-b border-white/10 last:border-b-0">
+                <th scope="row" className="px-3 py-4 md:px-6 md:py-5 text-xs md:text-sm font-medium text-white/90 break-words">{feature}</th>
+                <td className="border-x border-white/15 bg-white/[.09] px-2 py-4 text-center"><Check className="mx-auto h-5 w-5 md:h-6 md:w-6 text-white" aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td>
+                <td className="px-2 py-4 md:px-4 text-center text-[11px] md:text-sm text-white/50 break-words">{alternative}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-center text-xs leading-relaxed text-white/40">{el ? "Οι δυνατότητες και οι διασυνδέσεις εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου." : "Features and integrations depend on the selected package and project requirements."}</p>
+      </div>
+    </section>
+  );
+};
+
 let homeIntroPlayed = false;
 
 const Index = () => {
@@ -252,6 +308,7 @@ const Index = () => {
           <main className="flex-1 min-w-0 w-full max-w-full pt-20 md:pt-24">
             <Hero />
             <SelectedProjects />
+            <ServiceComparison />
             <TechnologyMarquee business />
 
             {/* Packages */}
