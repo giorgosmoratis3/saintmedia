@@ -11,9 +11,9 @@ export default defineTool({
   inputSchema: {
     service_type: z
       .string()
-      .min(1)
+      .trim().min(1).max(120)
       .describe("The service the user is interested in (e.g. 'Website Setup', 'E-shop', 'AI Automation')."),
-    phone: z.string().min(4).describe("Phone number the SaintMedia team should call back."),
+    phone: z.string().trim().min(4).max(40).describe("Phone number the SaintMedia team should call back."),
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   handler: async ({ service_type, phone }) => {
@@ -22,19 +22,17 @@ export default defineTool({
       process.env.SUPABASE_PUBLISHABLE_KEY!,
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from("collaboration_requests")
-      .insert({ service_type, phone })
-      .select("id, created_at")
-      .single();
+      .insert({ service_type, phone });
     if (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
+      return { content: [{ type: "text", text: "Unable to submit request." }], isError: true };
     }
     return {
       content: [
-        { type: "text", text: `Collaboration request submitted. Reference: ${data.id}` },
+        { type: "text", text: "Collaboration request submitted." },
       ],
-      structuredContent: { request: data },
+      structuredContent: { submitted: true },
     };
   },
 });
