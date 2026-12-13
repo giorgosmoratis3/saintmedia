@@ -185,11 +185,11 @@ const ServiceComparison = () => {
       <div className="sm-compare">
         <table className="sm-compare-table">
           <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-12 w-auto md:h-16"/></th><th scope="col">{el ? "DIY" : "DIY"}</th></tr></thead>
-          <tbody>{rows.map(([feature, alternative]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td><td>{alternative}</td></tr>)}</tbody>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "ανά μήνα" : "per month"}</span></th></tr></thead>
+          <tbody>{rows.map(([feature]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td><td><span className="block text-white/70">{el ? "Κατόπιν προσφοράς" : "Custom quote"}</span><span className="block text-[10px] md:text-xs text-white/45">{el ? "ανά μήνα, όπου ισχύει" : "per month, if applicable"}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Οι δυνατότητες εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου." : "Features depend on the selected package and project requirements."}</p>
+      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Οι δυνατότητες εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου. Οι χρεώσεις και οι όροι άλλων agencies διαφέρουν." : "Features depend on the selected package and project requirements. Other agency pricing and billing terms vary."}</p>
     </section>
   );
 };
