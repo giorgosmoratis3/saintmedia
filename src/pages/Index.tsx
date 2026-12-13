@@ -55,9 +55,16 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
     </div>
   );
   return (
-    <section className="sm-wave-marquee" aria-labelledby={headingId}>
+    <section className={`sm-wave-marquee ${tools ? "sm-wave-tools" : ""}`} aria-labelledby={headingId}>
       <style>{`
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
+        .sm-wave-tools { --sm-wave:#28282b; padding:24px 0; }
+        .sm-wave-tools .sm-wave-layer-0 { fill:#353539; opacity:.65; }
+        .sm-wave-tools .sm-wave-layer-1 { fill:#49494e; opacity:.78; }
+        .sm-wave-tools .sm-wave-panel { padding:20px 24px; }
+        .sm-wave-tools .sm-wave-panel h2 { color:#fafafa; font-size:clamp(24px,3vw,38px); font-weight:700; }
+        .sm-wave-tools .sm-wave-panel p { color:#b5b5bb; font-size:clamp(14px,1.3vw,16px); font-weight:400; }
+        .sm-wave-tools .sm-wave-edge { height:26px; }
         .sm-wave-edge { position:absolute; inset:0 0 auto; height:32px; overflow:hidden; pointer-events:none; }
         .sm-wave-bottom { top:auto; bottom:0; transform:scaleY(-1); }
         .sm-wave-layer { position:absolute; inset:0 auto 0 0; width:200%; height:100%; fill:var(--sm-wave); animation:sm-wave-drift 14s linear infinite; }
@@ -69,7 +76,7 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
         .sm-wave-panel h2 { color:#111111; font-size:clamp(27px,4vw,48px); line-height:1.12; font-weight:800; letter-spacing:-.04em; margin:0 0 12px; }
         .sm-wave-panel p { color:#444444; font-size:clamp(14px,1.5vw,19px); font-weight:500; line-height:1.5; margin:0 auto; max-width:820px; }
         @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-        @media(max-width:767px) { .sm-wave-marquee { padding:21px 0; } .sm-wave-edge { height:23px; } .sm-wave-panel { padding:18px 20px; } .sm-wave-panel p { font-size:14px; } }
+        @media(max-width:767px) { .sm-wave-marquee { padding:21px 0; } .sm-wave-edge { height:23px; } .sm-wave-panel { padding:18px 20px; } .sm-wave-panel p { font-size:14px; } .sm-wave-tools { padding:17px 0; } .sm-wave-tools .sm-wave-edge { height:19px; } .sm-wave-tools .sm-wave-panel { padding:15px 20px; } }
         @media(prefers-reduced-motion:reduce) { .sm-wave-layer { animation:none; } }
       `}</style>
       {edge(false)}
