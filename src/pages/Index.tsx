@@ -148,20 +148,20 @@ const SelectedProjects = () => {
 const ServiceComparison = () => {
   const { language } = useLanguage();
   const el = language === "el";
-  const rows = el ? [
-    ["Εξατομικευμένος σχεδιασμός", "Προσαρμογή προτύπου"],
-    ["Responsive σε όλες τις συσκευές", "Ανάλογα με το πρότυπο"],
-    ["Βασικό SEO setup", "Χειροκίνητη ρύθμιση"],
-    ["Shopify & E-Commerce", "Ξεχωριστή εγκατάσταση"],
-    ["AI Automations & Chatbots", "Ξεχωριστά εργαλεία"],
-    ["Σύνδεση με τα εργαλεία σου", "Χειροκίνητες διασυνδέσεις"],
+  const rows: [string, number][] = el ? [
+    ["Managed Hosting", 47],
+    ["Συντήρηση ιστοσελίδας", 39],
+    ["SEO & παρακολούθηση", 69],
+    ["E-Commerce Integrations", 49],
+    ["AI Chatbots", 59],
+    ["AI Automations", 79],
   ] : [
-    ["Custom website design", "Template customization"],
-    ["Responsive design", "Depends on template"],
-    ["Basic SEO setup", "Manual configuration"],
-    ["Shopify & E-Commerce", "Separate setup"],
-    ["AI Automations & Chatbots", "Separate tools"],
-    ["Tool integrations", "Manual integrations"],
+    ["Managed Hosting", 47],
+    ["Website Maintenance", 39],
+    ["SEO & Monitoring", 69],
+    ["E-Commerce Integrations", 49],
+    ["AI Chatbots", 59],
+    ["AI Automations", 79],
   ];
   return (
     <section aria-label={el ? "Σύγκριση δυνατοτήτων" : "Service comparison"} className="relative px-5 py-10 md:px-8 md:py-16">
@@ -185,11 +185,11 @@ const ServiceComparison = () => {
       <div className="sm-compare">
         <table className="sm-compare-table">
           <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "ανά μήνα" : "per month"}</span></th></tr></thead>
-          <tbody>{rows.map(([feature]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td><td><span className="block text-white/70">{el ? "Κατόπιν προσφοράς" : "Custom quote"}</span><span className="block text-[10px] md:text-xs text-white/45">{el ? "ανά μήνα, όπου ισχύει" : "per month, if applicable"}</span></td></tr>)}</tbody>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Ενδεικτικά / μήνα" : "Illustrative / month"}</span></th></tr></thead>
+          <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Οι δυνατότητες εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου. Οι χρεώσεις και οι όροι άλλων agencies διαφέρουν." : "Features depend on the selected package and project requirements. Other agency pricing and billing terms vary."}</p>
+      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Ενδεικτικά σενάρια μηνιαίου κόστους, όχι επιβεβαιωμένες τιμές ανταγωνιστών. Οι υπηρεσίες, το hosting και οι επαναλαμβανόμενες χρεώσεις της SaintMedia εξαρτώνται από το έργο και το συμφωνημένο πακέτο." : "Illustrative monthly cost scenarios, not verified competitor prices. SaintMedia services, hosting and ongoing fees depend on your project and agreed package."}</p>
     </section>
   );
 };
