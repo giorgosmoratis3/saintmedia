@@ -45,16 +45,17 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
   );
 };
 
-const ServicesWaveMarquee = () => {
+const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
   const { language } = useLanguage();
   const el = language === "el";
+  const headingId = tools ? "sm-wave-tools-heading" : "sm-wave-heading";
   const edge = (bottom: boolean) => (
     <div aria-hidden="true" className={`sm-wave-edge ${bottom ? "sm-wave-bottom" : ""}`}>
       {[0, 1, 2].map(i => <svg key={i} className={`sm-wave-layer sm-wave-layer-${i}`} viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60S1920 0 2160 60S2640 120 2880 60V120H0Z" /></svg>)}
     </div>
   );
   return (
-    <section className="sm-wave-marquee" aria-labelledby="sm-wave-heading">
+    <section className="sm-wave-marquee" aria-labelledby={headingId}>
       <style>{`
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
         .sm-wave-edge { position:absolute; inset:0 0 auto; height:32px; overflow:hidden; pointer-events:none; }
@@ -73,8 +74,8 @@ const ServicesWaveMarquee = () => {
       `}</style>
       {edge(false)}
       <div className="sm-wave-panel">
-        <h2 id="sm-wave-heading">{el ? "Σχεδιασμένο γύρω από την επιχείρησή σου" : "Built Around Your Business"}</h2>
-        <p>{el ? "Από την πρώτη ιδέα μέχρι την υλοποίηση, δημιουργούμε ψηφιακές λύσεις που εξελίσσονται μαζί σου." : "From the first idea to launch, we build digital solutions that grow with your business."}</p>
+        <h2 id={headingId}>{tools ? (el ? "Τεχνολογία που κάνει τη διαφορά" : "Built With the Right Technology") : (el ? "Σχεδιασμένο γύρω από την επιχείρησή σου" : "Built Around Your Business")}</h2>
+        <p>{tools ? (el ? "Συνδυάζουμε σύγχρονα εργαλεία και τεχνολογίες για αξιόπιστες ψηφιακές λύσεις." : "We combine modern tools and technologies to build reliable digital solutions.") : (el ? "Από την πρώτη ιδέα μέχρι την υλοποίηση, δημιουργούμε ψηφιακές λύσεις που εξελίσσονται μαζί σου." : "From the first idea to launch, we build digital solutions that grow with your business.")}</p>
       </div>
       {edge(true)}
     </section>
@@ -263,6 +264,8 @@ const Index = () => {
             <AnimatedSection>
               <PackagesCarousel onSelect={() => setModalOpen(true)} />
             </AnimatedSection>
+
+            <ServicesWaveMarquee tools />
 
             {/* Tools Logos */}
             <AnimatedSection>
