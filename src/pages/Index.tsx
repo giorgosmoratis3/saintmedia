@@ -59,6 +59,9 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
       <style>{`
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
         .sm-wave-tools { --sm-wave:#28282b; padding:24px 0; }
+        .sm-home-packages > section { padding-top:40px; padding-bottom:40px; }
+        .sm-home-tools > section { padding-top:40px; }
+        @media(max-width:767px) { .sm-home-packages > section { padding-top:32px; padding-bottom:32px; } .sm-home-tools > section { padding-top:32px; } }
         .sm-wave-tools .sm-wave-layer-0 { fill:#353539; opacity:.65; }
         .sm-wave-tools .sm-wave-layer-1 { fill:#49494e; opacity:.78; }
         .sm-wave-tools .sm-wave-panel { padding:20px 24px; }
@@ -115,7 +118,7 @@ const SelectedProjects = () => {
     return () => { observer.disconnect(); delete node.dataset.revealReady; };
   }, []);
   return (
-    <section id="projects" aria-labelledby="selected-work-title" className="relative overflow-hidden py-12 md:py-20 text-white">
+    <section id="projects" aria-labelledby="selected-work-title" className="relative overflow-hidden pt-12 md:pt-20 pb-8 md:pb-10 text-white">
       <style>{`
         @keyframes saint-project-reveal { from { opacity:0; transform:translateX(64px) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
         .saint-project-card { opacity:1; }
@@ -269,14 +272,16 @@ const Index = () => {
 
             {/* Packages */}
             <AnimatedSection>
+              <div className="sm-home-packages">
               <PackagesCarousel onSelect={() => setModalOpen(true)} />
+              </div>
             </AnimatedSection>
 
             <ServicesWaveMarquee tools />
 
             {/* Tools Logos */}
             <AnimatedSection>
-              <ToolsLogos />
+              <div className="sm-home-tools"><ToolsLogos /></div>
             </AnimatedSection>
 
 
