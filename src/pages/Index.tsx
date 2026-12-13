@@ -74,7 +74,8 @@ const SelectedProjects = () => {
         @keyframes saint-project-reveal { from { opacity:0; transform:translateX(64px) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
         .saint-project-card { opacity:1; }
         .saint-project-grid { scrollbar-width:none; } .saint-project-grid::-webkit-scrollbar { display:none; }
-        .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; }
+        @media (min-width: 768px) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; } }
+        @media (max-width: 767px) { .saint-project-card { animation:none !important; opacity:1; transform:none; } }
         @media (prefers-reduced-motion: reduce) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:none; } }
       `}</style>
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
