@@ -77,7 +77,7 @@ const CollaborationRequestModal = ({ isOpen, onClose, serviceType }: Collaborati
         <DialogClose className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-[#a3a3a3] hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e5e5e5]" aria-label={el ? "Κλείσιμο" : "Close"}><X size={16} /></DialogClose>
         <DialogHeader className="text-left pr-10">
 
-          <DialogTitle className="text-xl font-medium tracking-tight text-[#f5f5f5]">{t.modal.title}</DialogTitle>
+          <DialogTitle className="text-xl font-medium tracking-tight text-white">{t.modal.title}</DialogTitle>
           <DialogDescription className="text-xs leading-relaxed text-[#a3a3a3]">{t.modal.subtitle}</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="grid gap-3">
