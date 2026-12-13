@@ -12,6 +12,71 @@ import n8nLogo from "@/assets/n8n-logo.png";
 
 type SlideType = "website" | "eshop" | "email" | "qrmenu" | "waiter" | "booking" | "automation" | "chatbot";
 
+// Devving-style two-line typewriter, retaining the original localized copy.
+const SaintHeroTitle = ({ language }: { language: string }) => {
+  const lines = language === "el"
+    ? ["Web Development & AI Automation", "που επιταχύνουν την επιχείρησή σου."]
+    : ["Smart Web Development & AI Automation", "for fast-growing companies."];
+  const [visible, setVisible] = useState<[number, number]>([0, 0]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const first = Array.from(lines[0]);
+    const second = Array.from(lines[1]);
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    let a = 0, b = 0;
+    const schedule = (fn: () => void, delay: number) => {
+      timer = setTimeout(() => { if (!stopped) fn(); }, delay);
+    };
+    const show = () => setVisible([a, b]);
+    const eraseFirst = () => {
+      if (a > 0) { a--; show(); schedule(eraseFirst, 52); }
+      else schedule(typeFirst, 300);
+    };
+    const eraseSecond = () => {
+      if (b > 0) { b--; show(); schedule(eraseSecond, 52); }
+      else schedule(eraseFirst, 180);
+    };
+    const typeSecond = () => {
+      if (b < second.length) { b++; show(); schedule(typeSecond, 58); }
+      else schedule(eraseSecond, 230 + 1900);
+    };
+    const typeFirst = () => {
+      if (a < first.length) { a++; show(); schedule(typeFirst, 58); }
+      else schedule(typeSecond, 230);
+    };
+    const restart = () => {
+      clearTimeout(timer);
+      if (media.matches) { a = first.length; b = second.length; show(); }
+      else { a = 0; b = 0; show(); schedule(typeFirst, 180); }
+    };
+    restart();
+    media.addEventListener("change", restart);
+    return () => { stopped = true; clearTimeout(timer); media.removeEventListener("change", restart); };
+  }, [language]);
+
+  const renderLine = (line: string, count: number) => {
+    const chars = Array.from(line);
+    return chars.slice(0, count).join("");
+  };
+
+  return (
+    <h1 className="text-[clamp(1.65rem,4.6vw,4rem)] font-bold leading-[1.12] tracking-tight text-white"
+        aria-label={lines.join(" ")}>
+      {lines.map((line, index) => (
+        <span key={index} aria-hidden="true"
+          className={`relative block ${index === 1 ? "text-white/60 italic" : ""}`}>
+          <span className="invisible block">{line}</span>
+          <span className="absolute inset-0">
+            {renderLine(line, visible[index])}
+          </span>
+        </span>
+      ))}
+    </h1>
+  );
+};
+
 const Hero = () => {
   const { t, language } = useLanguage();
   const [current, setCurrent] = useState(0);
@@ -281,45 +346,7 @@ const Hero = () => {
               SAINTMEDIA · Web & AI Studio
             </span>
           </div>
-          <h1
-            key={language}
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tight text-background"
-          >
-            {(() => {
-              const tokens: Array<{ text: string; className?: string }> =
-                language === "el"
-                  ? [
-                      { text: "Web Development", className: "hero-shimmer-blue" },
-                      { text: "&" },
-                      { text: "AI Automation", className: "hero-shimmer-red" },
-                      { text: "που" },
-                      { text: "επιταχύνουν" },
-                      { text: "την" },
-                      { text: "επιχείρησή" },
-                      { text: "σου." },
-                    ]
-                  : [
-                      { text: "Smart" },
-                      { text: "Web Development", className: "hero-shimmer-blue" },
-                      { text: "&" },
-                      { text: "AI Automation", className: "hero-shimmer-red" },
-                      { text: "for" },
-                      { text: "fast-growing" },
-                      { text: "companies." },
-                    ];
-              return tokens.map((tok, i) => (
-                <span key={i} className="inline-block overflow-hidden align-bottom pb-1 -mb-1">
-                  <span
-                    className={`inline-block hero-word-reveal ${tok.className ?? ""}`}
-                    style={{ animationDelay: `${i * 0.09}s` }}
-                  >
-                    {tok.text}
-                  </span>
-                  {i < tokens.length - 1 && "\u00A0"}
-                </span>
-              ));
-            })()}
-          </h1>
+          <SaintHeroTitle key={language} language={language} />
           <p
             className="mt-4 md:mt-5 text-sm md:text-base text-white/55 max-w-xl mx-auto leading-relaxed animate-fade-in"
             style={{ animationDelay: "0.1s" }}
