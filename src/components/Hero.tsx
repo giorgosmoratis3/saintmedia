@@ -104,7 +104,7 @@ const Hero = () => {
     setModalOpen(true);
   };
 
-  const slides: Array<{
+  const allSlides: Array<{
     type: SlideType;
     badge: string;
     headline: string;
@@ -115,18 +115,18 @@ const Hero = () => {
   }> = [
     {
       type: "website",
-      badge: language === "el" ? "Ιστοσελίδα" : "Website",
-      headline: t.hero.websiteHeadline,
-      description: t.hero.websiteSub,
+      badge: "01 / WEB",
+      headline: "Web Development",
+      description: el ? "Σύγχρονες, responsive ιστοσελίδες για την online παρουσία της επιχείρησής σου." : "Modern, responsive websites for your business and its online presence.",
       cta: t.hero.websiteCta,
       icon: <Code2 aria-hidden="true" className="w-7 h-7 md:w-10 md:h-10 text-[#3B82F6]" strokeWidth={1.7} />,
       serviceType: language === "el" ? "Κατασκευή Ιστοσελίδας" : "Website Development",
     },
     {
       type: "eshop",
-      badge: "E-Commerce",
-      headline: t.comingSoon.shopifyTitle,
-      description: t.comingSoon.shopifyDesc,
+      badge: "03 / COMMERCE",
+      headline: "Shopify E-Commerce",
+      description: el ? "Δημιουργία και παραμετροποίηση ηλεκτρονικού καταστήματος με Shopify." : "Shopify store design, setup and customization for your online business.",
       cta: t.hero.eshopCta,
       icon: <img src={shopifyLogo} alt="Shopify" className="w-10 h-10 md:w-14 md:h-14 object-contain" />,
       serviceType: "E-shop",
@@ -145,8 +145,8 @@ const Hero = () => {
     },
     {
       type: "chatbot",
-      badge: language === "el" ? "AI Chatbot" : "AI Chatbot",
-      headline: language === "el" ? "AI Chatbot" : "AI Chatbot",
+      badge: "04 / AI ASSISTANTS",
+      headline: "AI Chatbots",
       description:
         language === "el"
           ? "Ένας έξυπνος βοηθός ιστοσελίδας που απαντάει συχνές ερωτήσεις, συλλέγει στοιχεία πελατών και καθοδηγεί τους επισκέπτες στο σωστό επόμενο βήμα. Ιδανικό για inquiries, bookings, ερωτήσεις υπηρεσιών και lead qualification."
@@ -184,7 +184,7 @@ const Hero = () => {
     },
     {
       type: "automation",
-      badge: "AI Automation",
+      badge: "02 / AUTOMATION",
       headline: "AI Automation",
       description:
         language === "el"
@@ -195,6 +195,17 @@ const Hero = () => {
       serviceType: "AI Automation",
     },
   ];
+
+  const coreOrder: SlideType[] = ["website", "automation", "eshop", "chatbot"];
+  const slides = coreOrder.map(type => allSlides.find(slide => slide.type === type)!);
+  const solutionOrder: SlideType[] = ["qrmenu", "waiter", "booking", "email"];
+  const solutions = solutionOrder.map(type => allSlides.find(slide => slide.type === type)!);
+  const serviceFeatures: Partial<Record<SlideType, string[]>> = {
+    website: el ? ["Responsive σχεδιασμός", "Σύγχρονο UI και animations", "Φόρμες επικοινωνίας"] : ["Responsive design", "Modern UI and animations", "Contact forms"],
+    automation: el ? ["Σύνδεση εργαλείων και εφαρμογών", "Αυτοματοποιημένες ειδοποιήσεις και workflows", "Email flows και follow-ups"] : ["Connect tools and applications", "Automated notifications and workflows", "Email flows and follow-ups"],
+    eshop: el ? ["Shopify store setup", "Προσαρμογή σχεδιασμού", "Οργάνωση προϊόντων και καταστήματος"] : ["Shopify store setup", "Store design customization", "Product and store organization"],
+    chatbot: el ? ["Απαντήσεις σε συχνές ερωτήσεις", "Συλλογή στοιχείων ενδιαφερομένων", "Καθοδήγηση για κρατήσεις και αιτήματα"] : ["Answers to common questions", "Lead collection", "Booking and inquiry assistance"],
+  };
 
   const openDetail = (d: CardDetail) => setDetail(d);
 
@@ -305,7 +316,7 @@ const Hero = () => {
             <button type="button" onClick={() => openCollaborationModal(el ? "Γενικό Αίτημα - Αρχική Σελίδα" : "General project inquiry")} className="inline-flex items-center justify-center gap-2.5 min-h-[38px] w-fit rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3] text-[#0a0a0a] hover:bg-[#dedee8] hover:border-[#dedee8] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9da7e3]">
               {el ? "Ξεκίνα το project σου" : "Start your project"} <span aria-hidden="true">→</span>
             </button>
-            <a href="#saint-hero-services" className="inline-flex items-center gap-2 text-[13px] text-white/70 hover:text-white">{el ? "Δες τις υπηρεσίες" : "View services"} <span aria-hidden="true">›</span></a>
+            <a href="#saint-solutions" className="inline-flex items-center gap-2 text-[13px] text-white/70 hover:text-white">{el ? "Δες τις υπηρεσίες" : "View services"} <span aria-hidden="true">›</span></a>
           </div>
         </div>
         {/* 3D Carousel */}
@@ -334,6 +345,7 @@ const Hero = () => {
                         badge: slide.badge,
                         title: slide.headline,
                         description: slide.description,
+                        features: serviceFeatures[slide.type],
                         icon: slide.icon,
                         accent,
                         glow,
@@ -416,22 +428,33 @@ const Hero = () => {
             })}
           </div>
 
-          {/* Dots */}
-          <div className="flex items-center justify-center gap-2.5 mt-5">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`transition-all duration-300 rounded-full ${
-                  i === current ? "w-8 h-2 bg-white" : "w-2 h-2 bg-white/30 hover:bg-white/50"
-                }`}
-                aria-label={slides[i].badge}
-                aria-pressed={i === current}
-              />
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 relative z-20" aria-label={el ? "Βασικές υπηρεσίες" : "Core services"}>
+            {slides.map((slide, i) => (
+              <button key={slide.type} type="button" onClick={() => setCurrent(i)} aria-pressed={i === current}
+                className={`min-h-11 rounded-[4px] px-2 py-2 text-[10px] sm:text-xs font-medium border transition-colors ${i === current ? "bg-[#fafafa] text-[#0a0a0a] border-white" : "bg-white/[.04] text-white/65 border-white/10 hover:bg-white/10 hover:text-white"}`}>
+                {slide.headline}
+              </button>
             ))}
           </div>
         </div>
       </div>
+      <section id="saint-solutions" aria-labelledby="saint-solutions-title" className="mx-auto max-w-7xl w-full pt-12 pb-8 md:pt-20 md:pb-12 scroll-mt-24">
+        <p className="text-[11px] uppercase tracking-[.2em] text-white/45">Business Solutions</p>
+        <h2 id="saint-solutions-title" className="mt-2 text-2xl md:text-4xl font-bold tracking-tight">{el ? "Εξειδικευμένες λύσεις για την επιχείρησή σου." : "Specialized solutions for your business."}</h2>
+        <p className="mt-3 max-w-2xl text-sm md:text-base text-white/60">{el ? "Πρακτικά συστήματα που μπορούν να συνδυαστούν με τις βασικές υπηρεσίες μας ή να υλοποιηθούν ξεχωριστά." : "Practical systems that can complement our core services or be built separately."}</p>
+        <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          {solutions.map(slide => {
+            const names: Partial<Record<SlideType, string>> = {qrmenu: "Digital QR Menu", waiter: el ? "Κλήση σερβιτόρου" : "Waiter Call", booking: "Booking System", email: "Email Automation"};
+            const descriptions: Partial<Record<SlideType, string>> = {qrmenu: el ? "Ψηφιακό μενού με πρόσβαση μέσω QR." : "Digital menus accessible through QR codes.", waiter: el ? "Ειδοποίηση προσωπικού από το τραπέζι." : "Notify staff directly from the table.", booking: el ? "Οργάνωση online κρατήσεων και ραντεβού." : "Manage online reservations and appointments.", email: el ? "Επιβεβαιώσεις, ειδοποιήσεις και follow-ups." : "Confirmations, notifications and follow-ups."};
+            return <button key={slide.type} type="button" onClick={() => openDetail({badge:"Business Solutions",title:names[slide.type] || slide.headline,description:slide.description,icon:slide.icon,serviceType:slide.serviceType})} className="group flex flex-col items-start text-left rounded-2xl border border-white/10 bg-white/[.045] p-5 hover:bg-white/[.075] hover:border-white/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60">
+              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/[.06] border border-white/10">{slide.icon}</span>
+              <span className="mt-4 font-semibold text-base">{names[slide.type]}</span>
+              <span className="mt-2 mb-4 text-sm leading-relaxed text-white/60">{descriptions[slide.type]}</span>
+              <span className="mt-auto text-xs text-white/65 group-hover:text-white">{t.hero.learnMore}</span>
+            </button>;
+          })}
+        </div>
+      </section>
       <CollaborationRequestModal isOpen={modalOpen} onClose={() => setModalOpen(false)} serviceType={modalServiceType} />
       <CardDetailModal isOpen={!!detail} onClose={() => setDetail(null)} detail={detail} onRequest={openCollaborationModal} />
     </section>
