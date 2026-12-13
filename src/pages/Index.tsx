@@ -55,7 +55,7 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
     </div>
   );
   return (
-    <section className={`sm-wave-marquee ${tools ? "sm-wave-tools" : ""}`} aria-labelledby={headingId}>
+    <section className="sm-wave-marquee sm-wave-tools" aria-labelledby={headingId}>
       <style>{`
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
         .sm-wave-tools { --sm-wave:#28282b; padding:24px 0; }
