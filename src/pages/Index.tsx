@@ -185,7 +185,7 @@ const ServiceComparison = () => {
       <div className="sm-compare">
         <table className="sm-compare-table">
           <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Ενδεικτικά / μήνα" : "Illustrative / month"}</span></th></tr></thead>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Κόστος ανά μήνα" : "Costs per month"}</span></th></tr></thead>
           <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
