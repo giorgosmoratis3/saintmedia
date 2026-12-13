@@ -1,10 +1,8 @@
-import { useEffect, useState, useRef } from "react";
-import { Play, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FolderOpen, Play, Image as ImageIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/language-context";
-import IPhoneFrame from "./IPhoneFrame";
-import MacBookFrame from "./MacBookFrame";
-import { Dialog, DialogContent } from "./ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
 
 interface HomepageProject {
   id: string;
@@ -16,187 +14,83 @@ interface HomepageProject {
 }
 
 const HomepageProjects = () => {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
+  const el = language === "el";
   const [projects, setProjects] = useState<HomepageProject[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<HomepageProject | null>(null);
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    (async () => {
-      const { data } = await supabase
-        .from("homepage_projects")
-        .select("id, title, description, video_url, thumbnail_url, frame_type")
-        .eq("is_visible", true)
-        .order("sort_order");
-      if (data) setProjects(data);
-      setLoading(false);
-    })();
+    let active = true;
+    const load = async () => {
+      try {
+        const { data, error } = await supabase.from("homepage_projects")
+          .select("id, title, description, video_url, thumbnail_url, frame_type")
+          .eq("is_visible", true).order("sort_order");
+        if (!active) return;
+        if (error) setFailed(true);
+        else { setProjects(data || []); setFailed(false); }
+      } catch {
+        if (active) setFailed(true);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void load();
+    return () => { active = false; };
   }, []);
-
-  if (loading || projects.length === 0) return null;
-
-  const title = t.homepageProjects?.title ?? "Πρόσφατα Projects";
-  const subtitle =
-    t.homepageProjects?.subtitle ??
-    "Μερικές από τις δουλειές που έχουμε ολοκληρώσει για τοπικές επιχειρήσεις.";
-
-  const renderMedia = (p: HomepageProject, inFrame: "card" | "modal") => {
-    const isMac = p.frame_type === "macbook";
-    // Use object-contain so videos fit inside the frame without ugly cropping,
-    // regardless of whether the source is portrait or landscape.
-    const fit = "object-contain";
-    if (!p.video_url) {
-      return p.thumbnail_url ? (
-        <img src={p.thumbnail_url} alt={p.title} className={`w-full h-full ${fit}`} />
-      ) : (
-        <div className="w-full h-full bg-black" />
-      );
-    }
-    if (inFrame === "modal") {
-      return (
-        <video
-          ref={modalVideoRef}
-          src={p.video_url}
-          className={`w-full h-full ${fit}`}
-          controls
-          autoPlay
-          playsInline
-        />
-      );
-    }
-    return (
-      <>
-        {p.thumbnail_url && (
-          <img
-            src={p.thumbnail_url}
-            alt={p.title}
-            className={`absolute inset-0 w-full h-full ${fit} group-hover:opacity-0 transition-opacity duration-300`}
-          />
-        )}
-        <video
-          src={p.video_url}
-          className={`w-full h-full ${fit} ${
-            p.thumbnail_url ? "opacity-0 group-hover:opacity-100 transition-opacity duration-300" : ""
-          }`}
-          muted
-          loop
-          playsInline
-          onMouseEnter={(e) => e.currentTarget.play()}
-          onMouseLeave={(e) => {
-            e.currentTarget.pause();
-            e.currentTarget.currentTime = 0;
-          }}
-        />
-      </>
-    );
-  };
 
   return (
     <>
-      <section className="section-padding relative overflow-hidden">
-        <div className="container-max relative z-10">
-          <div className="text-center mb-12 md:mb-16">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4"
-              style={{ color: "hsl(0 0% 100% / 0.95)" }}
-            >
-              {title}
-            </h2>
-            <p
-              className="max-w-2xl mx-auto text-base md:text-lg"
-              style={{ color: "hsl(0 0% 100% / 0.6)" }}
-            >
-              {subtitle}
-            </p>
+      <section id="projects" aria-labelledby="saint-projects-title" className="relative mx-auto max-w-7xl overflow-hidden rounded-[12px] border border-white/15 bg-[#202020] shadow-[0_20px_65px_rgba(0,0,0,.24)] scroll-mt-24">
+        <div className="relative flex min-h-[45px] items-center justify-between gap-3 border-b border-white/10 bg-[#2b2b2b] px-4 md:px-5">
+          <div className="flex items-center gap-[7px] shrink-0" aria-hidden="true">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57] border border-black/10"/>
+            <span className="h-3 w-3 rounded-full bg-[#febc2e] border border-black/10"/>
+            <span className="h-3 w-3 rounded-full bg-[#28c840] border border-black/10"/>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 justify-items-center items-end">
-            {projects.map((p) => {
-              const isMac = p.frame_type === "macbook";
-              return (
-                <div
-                  key={p.id}
-                  className="group cursor-pointer transition-transform duration-300 hover:scale-[1.02] w-full max-w-[420px] flex flex-col"
-                  onClick={() => p.video_url && setSelected(p)}
-                >
-                  <div className="relative">
-                    {isMac ? (
-                      <MacBookFrame>
-                        <div className="relative w-full h-full bg-black">{renderMedia(p, "card")}</div>
-                      </MacBookFrame>
-                    ) : (
-                      <div className="mx-auto w-[240px]">
-                        <IPhoneFrame>
-                          <div className="relative w-full h-full bg-black">{renderMedia(p, "card")}</div>
-                        </IPhoneFrame>
-                      </div>
-                    )}
-                    {p.video_url && (
-                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div
-                          className="w-16 h-16 rounded-full flex items-center justify-center"
-                          style={{
-                            background:
-                              "linear-gradient(135deg, hsl(195 100% 50% / 0.18) 0%, hsl(195 100% 50% / 0.06) 100%)",
-                            backdropFilter: "blur(10px)",
-                            border: "1px solid hsl(195 100% 50% / 0.35)",
-                            boxShadow: "0 0 30px hsl(195 100% 50% / 0.3)",
-                          }}
-                        >
-                          <Play
-                            className="w-7 h-7 ml-1"
-                            fill="hsl(195 100% 50%)"
-                            style={{ color: "hsl(195 100% 50%)" }}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  <div className="text-center mt-6">
-                    <h3 className="font-semibold text-lg" style={{ color: "hsl(0 0% 100% / 0.95)" }}>
-                      {p.title}
-                    </h3>
-                    {p.description && (
-                      <p className="text-sm mt-1" style={{ color: "hsl(0 0% 100% / 0.6)" }}>
-                        {p.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+          <span className="absolute left-1/2 -translate-x-1/2 text-[12px] font-medium text-white/65 whitespace-nowrap">SaintMedia — Projects</span>
+          <span className="ml-auto hidden sm:block text-[10px] text-white/40">Portfolio</span>
+        </div>
+        <div className="p-4 sm:p-5 md:p-7 bg-gradient-to-b from-white/[.025] to-transparent">
+          <div className="mb-5 md:mb-6">
+            <p className="text-[10px] uppercase tracking-[.16em] font-medium text-white/40">SaintMedia Studio</p>
+            <h2 id="saint-projects-title" className="mt-1.5 text-xl md:text-2xl tracking-tight font-semibold text-white">{el ? "Τα projects μας" : "Our projects"}</h2>
+            <p className="mt-1 text-sm text-white/55">{el ? "Επιλεγμένα έργα και ψηφιακές εφαρμογές." : "Selected work and digital experiences."}</p>
           </div>
+          {loading || failed || projects.length === 0 ? (
+            <div className="min-h-[170px] rounded-[10px] border border-dashed border-white/10 flex flex-col items-center justify-center gap-3 text-center p-6" role="status">
+              <FolderOpen className="w-7 h-7 text-white/35" strokeWidth={1.4}/>
+              <p className="text-sm text-white/55">{loading ? (el ? "Φόρτωση projects..." : "Loading projects...") : failed ? (el ? "Τα projects δεν είναι διαθέσιμα αυτή τη στιγμή." : "Projects are temporarily unavailable.") : (el ? "Νέα projects σύντομα." : "New projects coming soon.")}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+              {projects.map((p) => (
+                <button key={p.id} type="button" onClick={() => setSelected(p)} className="group min-w-0 overflow-hidden rounded-[10px] border border-white/10 bg-white/[.035] text-left hover:bg-white/[.075] hover:border-white/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60">
+                  <div className="relative aspect-video overflow-hidden bg-[#181818] flex items-center justify-center">
+                    {p.thumbnail_url ? <img src={p.thumbnail_url} alt="" loading="lazy" className="w-full h-full object-contain"/> : p.video_url ? <video src={p.video_url} muted playsInline preload="metadata" className="w-full h-full object-contain"/> : <ImageIcon className="w-8 h-8 text-white/20" strokeWidth={1.3}/>}
+                    {p.video_url && <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/65 border border-white/20"><Play size={15} fill="white" className="text-white"/></span>}
+                  </div>
+                  <div className="p-4">
+                    <span className="block text-base font-semibold text-white break-words">{p.title}</span>
+                    {p.description && <span className="mt-1.5 block text-xs md:text-sm leading-relaxed text-white/55 line-clamp-2">{p.description}</span>}
+                    <span className="mt-4 inline-flex items-center gap-2 text-[11px] text-white/60 group-hover:text-white">{el ? "Προβολή project" : "View project"} <span aria-hidden="true">↗</span></span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-white/[.02] px-4 md:px-7 py-2.5 text-[10px] text-white/35">
+          <span>SaintMedia.gr</span><span>{projects.length} {el ? "έργα" : "projects"}</span>
         </div>
       </section>
-
-      <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent
-          hideCloseButton
-          className={`p-0 border-0 bg-transparent shadow-none ${
-            selected?.frame_type === "macbook" ? "max-w-[900px]" : "max-w-[320px]"
-          }`}
-        >
-          <button
-            onClick={() => setSelected(null)}
-            className="absolute -top-12 right-0 z-50 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-            style={{
-              background: "linear-gradient(135deg, hsl(0 0% 0% / 0.8) 0%, hsl(0 0% 0% / 0.6) 100%)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid hsl(0 0% 100% / 0.1)",
-            }}
-          >
-            <X className="w-5 h-5" style={{ color: "hsl(0 0% 100%)" }} />
-          </button>
-          {selected && (
-            selected.frame_type === "macbook" ? (
-              <MacBookFrame>{renderMedia(selected, "modal")}</MacBookFrame>
-            ) : (
-              <IPhoneFrame className="w-full max-w-[320px] mx-auto">
-                {renderMedia(selected, "modal")}
-              </IPhoneFrame>
-            )
-          )}
+      <Dialog open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+        <DialogContent className="max-w-[min(94vw,900px)] max-h-[90vh] overflow-y-auto border-white/15 bg-[#202020] text-white">
+          <DialogTitle className="pr-6 break-words">{selected?.title}</DialogTitle>
+          <DialogDescription className="text-white/60 break-words">{selected?.description || (el ? "Προβολή έργου" : "Project preview")}</DialogDescription>
+          {selected?.video_url ? <video key={selected.id} src={selected.video_url} controls autoPlay playsInline className="w-full max-h-[65vh] object-contain rounded-md bg-black"/> : selected?.thumbnail_url ? <img src={selected.thumbnail_url} alt={selected.title} className="w-full max-h-[65vh] object-contain rounded-md"/> : null}
         </DialogContent>
       </Dialog>
     </>
