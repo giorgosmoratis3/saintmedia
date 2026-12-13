@@ -148,6 +148,30 @@ const SelectedProjects = () => {
 const ServiceComparison = () => {
   const { language } = useLanguage();
   const el = language === "el";
+  const phrases = el ? ["€342 / ΜΗΝΑ", "ΛΙΓΟΤΕΡΑ ΕΡΓΑΛΕΙΑ", "ΠΕΡΙΣΣΟΤΕΡΗ ΑΞΙΑ"] : ["€342 / MONTH", "FEWER TOOLS", "MORE VALUE"];
+  const [typed, setTyped] = useState(phrases[0]);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setTimeout>;
+    let index = 0, count = phrases[0].length, deleting = true;
+    setTyped(phrases[0]);
+    if (motion.matches) return;
+    const tick = () => {
+      if (deleting) {
+        count--;
+        setTyped(phrases[index].slice(0, Math.max(0, count)));
+        if (count <= 0) { index = (index + 1) % phrases.length; count = 0; deleting = false; timer = setTimeout(tick, 250); }
+        else timer = setTimeout(tick, 65);
+      } else {
+        count++;
+        setTyped(phrases[index].slice(0, count));
+        if (count >= phrases[index].length) { deleting = true; timer = setTimeout(tick, 2600); }
+        else timer = setTimeout(tick, 100);
+      }
+    };
+    timer = setTimeout(tick, 2800);
+    return () => clearTimeout(timer);
+  }, [el]);
   const rows: [string, number][] = el ? [
     ["Managed Hosting", 47],
     ["Συντήρηση ιστοσελίδας", 39],
@@ -169,7 +193,10 @@ const ServiceComparison = () => {
         .sm-compare-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:center; gap:clamp(32px,5vw,76px); max-width:1200px; margin:auto; }
         .sm-compare-copy { text-align:center; min-width:0; }
         .sm-compare-copy h2 { font-size:clamp(36px,4.3vw,72px); font-weight:800; letter-spacing:-.045em; line-height:1.04; color:#fafafa; margin:0; }
-        .sm-compare-copy h2 span { display:block; color:#a3a3a3; }
+        .sm-compare-copy h2 .sm-typed { display:block; color:#a3a3a3; min-height:2.08em; }
+        .sm-typed::after { content:""; display:inline-block; width:3px; height:.85em; margin-left:5px; background:currentColor; vertical-align:-.03em; animation:sm-caret 1s step-end infinite; }
+        @keyframes sm-caret { 50% { opacity:0; } }
+        @media(prefers-reduced-motion:reduce) { .sm-typed::after { display:none; } }
         .sm-compare-copy p { margin:22px auto 0; max-width:440px; font-size:15px; line-height:1.65; color:#b5b5b5; }
         .sm-compare { --feature:55%; --highlight:18%; position:relative; isolation:isolate; width:100%; min-width:0; max-width:620px; margin:auto; padding:0 0 32px; }
         .sm-compare::before { content:""; position:absolute; z-index:-1; left:var(--feature); width:var(--highlight); top:0; bottom:0; background:#414141; border-radius:28px; box-shadow:0 10px 24px #0002; }
@@ -189,7 +216,7 @@ const ServiceComparison = () => {
       `}</style>
       <div className="sm-compare-layout">
         <div className="sm-compare-copy">
-          <h2>{el ? "ΕΝΔΕΙΚΤΙΚΟ ΚΟΣΤΟΣ" : "SEPARATE SERVICES:"}<span>{el ? "€342 / ΜΗΝΑ" : "€342 / MONTH"}</span></h2>
+          <h2>{el ? "ΕΝΔΕΙΚΤΙΚΟ ΚΟΣΤΟΣ" : "SEPARATE SERVICES:"}<span className="sm-typed" aria-hidden="true">{typed}</span><span className="sr-only">{phrases[0]}</span></h2>
           <p>{el ? "Συνδύασε την ιστοσελίδα, τις διασυνδέσεις και τους αυτοματισμούς σου σε μία λύση, προσαρμοσμένη στην επιχείρησή σου." : "Bring your website, integrations and automations together instead of paying for each service separately."}</p>
         </div>
         <div className="min-w-0"><div className="sm-compare">
