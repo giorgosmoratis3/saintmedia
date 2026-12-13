@@ -103,13 +103,7 @@ const CardDetailModal = ({ isOpen, onClose, detail, onRequest }: CardDetailModal
                 onClose();
                 onRequest(detail.serviceType);
               }}
-              className="mt-8 w-full py-4 rounded-2xl text-white font-bold tracking-wide flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99]"
-              style={{
-                background: "linear-gradient(135deg, hsl(0 0% 100% / 0.12) 0%, hsl(0 0% 100% / 0.06) 100%)",
-                border: `1px solid ${accent}`,
-                backdropFilter: "blur(12px)",
-                boxShadow: `0 8px 24px -8px ${glow}`,
-              }}
+              className="mt-8 w-full inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3] text-[#0a0a0a] hover:bg-[#dedee8] hover:border-[#dedee8] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9da7e3]"
             >
               {language === "el" ? "Ζήτησε προσφορά" : "Request a quote"}
               <ArrowRight className="w-4 h-4" />
