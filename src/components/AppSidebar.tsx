@@ -14,11 +14,11 @@ import { useLanguage } from "@/contexts/language-context";
 export function AppSidebar() {
   const location = useLocation();
   const { state, setOpenMobile } = useSidebar();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const menuItems = [
     { title: t.nav.home, url: "/", icon: Home },
-    { title: t.nav.services, url: "/services", icon: Briefcase },
+    { title: language === "el" ? "Πώς λειτουργεί" : "How it works", url: "/how-it-works", icon: Briefcase },
     
     
     { title: t.nav.eshopSetup, url: "/eshop-setup", icon: ShoppingBag },
