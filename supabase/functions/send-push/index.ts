@@ -12,18 +12,11 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (req.method !== "POST") return new Response(null, { status: 405, headers: corsHeaders });
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, serviceRoleKey);
-
-    const rawBody = await req.json().catch(() => ({}));
-    const sanitize = (v: unknown, max = 80) =>
-      typeof v === "string"
-        ? v.replace(/[\x00-\x1F\x7F]/g, "").trim().slice(0, max)
-        : "";
-    const name = sanitize(rawBody?.name, 80);
-    const service_type = sanitize(rawBody?.service_type, 80);
 
     // Get VAPID keys
     const { data: config, error: configError } = await supabase
@@ -34,7 +27,7 @@ serve(async (req) => {
 
     if (configError || !config) {
       console.log("No VAPID config found, skipping push notifications");
-      return new Response(JSON.stringify({ message: "No push config" }), {
+      return new Response(JSON.stringify({ accepted: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -53,14 +46,24 @@ serve(async (req) => {
 
     if (subError || !subscriptions || subscriptions.length === 0) {
       console.log("No subscriptions found");
-      return new Response(JSON.stringify({ message: "No subscriptions" }), {
+      return new Response(JSON.stringify({ accepted: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
+    // Only persisted, server-generated events can produce notifications.
+    // Request bodies are intentionally ignored. Concurrent calls claim disjoint batches.
+    const { data: events, error: claimError } = await supabase.rpc("claim_submission_push_events");
+    if (claimError) throw claimError;
+    if (!events?.length) return new Response(JSON.stringify({ accepted: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const labels: Record<string, string> = {
+      collaboration_requests: "Νέο αίτημα συνεργασίας",
+      contact_submissions: "Νέο μήνυμα επικοινωνίας",
+      newsletter_subscribers: "Νέα εγγραφή στο newsletter",
+    };
     const payload = JSON.stringify({
-      title: "Νέο Αίτημα Συνεργασίας 🔔",
-      body: `${name || "Κάποιος"} - ${service_type || "Υπηρεσία"}`,
+      title: "SaintMedia",
+      body: events.length === 1 ? (labels[events[0].kind] || "Νέο αίτημα") : `${events.length} νέες ενημερώσεις`,
     });
 
     console.log(`Sending push to ${subscriptions.length} subscriptions`);
@@ -95,12 +98,12 @@ serve(async (req) => {
 
     console.log("Push results:", JSON.stringify(results));
 
-    return new Response(JSON.stringify({ sent: results.length, results }), {
+    return new Response(JSON.stringify({ accepted: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
     console.error("Error:", error);
-    return new Response(JSON.stringify({ error: String(error) }), {
+    return new Response(JSON.stringify({ error: "Unable to process notification." }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
