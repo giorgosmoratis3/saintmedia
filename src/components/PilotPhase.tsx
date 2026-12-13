@@ -198,14 +198,7 @@ const PilotPhase = ({ onOpenModal }: PilotPhaseProps) => {
           {/* CTA */}
           <button
             onClick={onOpenModal}
-            className="w-full group flex items-center justify-center gap-3 py-4 md:py-5 rounded-2xl font-bold text-sm md:text-base text-white tracking-wider transition-all duration-300 hover:scale-[1.02]"
-            style={{
-              background: "linear-gradient(135deg, hsl(0 0% 100% / 0.10) 0%, hsl(0 0% 100% / 0.03) 100%)",
-              border: "1px solid hsl(0 0% 100% / 0.15)",
-              backdropFilter: "blur(20px) saturate(180%)",
-              WebkitBackdropFilter: "blur(20px) saturate(180%)",
-              boxShadow: "0 8px 24px hsl(0 0% 0% / 0.2)",
-            }}
+            className="w-full group inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3] text-[#0a0a0a] hover:bg-[#dedee8] hover:border-[#dedee8] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9da7e3]"
           >
             {copy.cta}
             <ArrowRight className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-1" />
