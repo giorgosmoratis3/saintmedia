@@ -10,7 +10,7 @@ import gmailLogo from "@/assets/gmail-logo.png";
 import googleMeetLogo from "@/assets/google-meet-logo.png";
 
 const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [current, setCurrent] = useState(0);
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -99,7 +99,7 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
   return (
     <section className="py-4 md:py-8 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="relative h-[220px] md:h-[240px] flex items-center justify-center" {...swipeHandlers}>
+        <div className="relative h-[260px] md:h-[280px] flex items-center justify-center" {...swipeHandlers}>
           {slides.map((slide, i) => {
             const pos = getPosition(i);
             return (
@@ -189,31 +189,26 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     </>
                   ) : (
                     <>
-                      <div
-                        className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center"
-                        style={{
-                          background: "linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.04) 100%)",
-                          border: "1px solid hsl(0 0% 100% / 0.1)",
-                        }}
-                      >
-                        <img src={googleMeetLogo} alt="Google Meet" className="w-6 h-6 md:w-8 md:h-8" />
+                      <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                        <img src={googleMeetLogo} alt="" className="h-4 w-4 object-contain" />
+                        <span className="text-[11px] font-medium tracking-wide text-white/70">Google Meet</span>
                       </div>
-                      <h3 className="text-base md:text-xl font-bold text-white leading-tight">
-                        {t.freeEstimate.title}
+                      <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-white leading-tight">
+                        {language === "el" ? "Ας μιλήσουμε για το project σου." : "Let's talk about your project."}
                       </h3>
-                      <p className="text-white/50 text-xs md:text-sm max-w-xs">
-                        {t.freeEstimate.subtitle}
+                      <p className="text-white/65 text-xs md:text-sm leading-relaxed max-w-sm">
+                        {language === "el" ? "Συζητάμε τις ανάγκες, τους στόχους και τα επόμενα βήματα της επιχείρησής σου." : "Tell us about your business, your goals and what you want to build."}
                       </p>
                       {pos === "center" && (
                         <Button
+                          type="button"
                           variant="hero"
                           size="sm"
                           onClick={(e) => { e.stopPropagation(); onOpenModal(); }}
-                          className="group mt-1"
+                          className="group mt-1 min-h-10 rounded-[4px] px-5 bg-white text-neutral-900 hover:bg-neutral-200"
                         >
-                          <img src={googleMeetLogo} alt="Google Meet" className="w-3 h-3 mr-1.5" />
-                          {t.freeEstimate.button}
-                          <ArrowRight className="w-3 h-3 ml-1.5 transition-transform group-hover:translate-x-1" />
+                          {language === "el" ? "Κλείσε μια συνάντηση" : "Book a meeting"}
+                          <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                         </Button>
                       )}
                     </>
