@@ -183,7 +183,7 @@ const ServiceComparison = () => {
         @media(min-width:768px) and (max-width:999px) { .sm-compare-layout { grid-template-columns:minmax(0,1fr); gap:32px; } }
         .sm-compare-table tbody tr > * { height:54px; padding:8px 8px; font-size:clamp(12px,1.15vw,17px); font-weight:400; border-bottom:1px solid #ffffff18; }
         .sm-compare-table tbody th,.sm-compare-table tbody td:last-child { background:#222222; }
-        .sm-compare-table tbody td:last-child { color:#bdbdbd; }
+        .sm-compare-table tbody td:last-child { color:#f87171; }
         .sm-compare-table tbody tr:first-child th { border-top-left-radius:24px; }
         .sm-compare-table tbody tr:first-child td:last-child { border-top-right-radius:24px; }
         .sm-compare-table tbody tr:last-child th { border-bottom-left-radius:24px; }
