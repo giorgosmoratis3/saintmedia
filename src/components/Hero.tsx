@@ -55,8 +55,19 @@ const SaintHeroTitle = ({ language }: { language: string }) => {
   }, [language]);
 
   const renderLine = (line: string, count: number) => {
-    const chars = Array.from(line);
-    return chars.slice(0, count).join("");
+    const keywords = [
+      { text: "Web Development", className: "hero-shimmer-blue" },
+      { text: "AI Automation", className: "hero-shimmer-red" },
+    ];
+    const parts = line.split(/(Web Development|AI Automation)/g);
+    let remaining = count;
+    return parts.map((part, index) => {
+      const chars = Array.from(part);
+      const shown = chars.slice(0, Math.max(0, remaining)).join("");
+      remaining -= chars.length;
+      const keyword = keywords.find((item) => item.text === part);
+      return <span key={index} className={keyword ? keyword.className + " motion-reduce:animate-none" : undefined}>{shown}</span>;
+    });
   };
 
   return (
@@ -64,8 +75,8 @@ const SaintHeroTitle = ({ language }: { language: string }) => {
         aria-label={lines.join(" ")}>
       {lines.map((line, index) => (
         <span key={index} aria-hidden="true"
-          className={`relative block ${index === 1 ? "text-[#c4caed]" : ""}`}>
-          <span className="invisible block">{line}</span>
+          className={`relative block ${index === 1 ? "text-[#e7e9f2]" : ""}`}>
+          <span className="invisible block">{renderLine(line, Array.from(line).length)}</span>
           <span className="absolute inset-0">
             {renderLine(line, visible[index])}
           </span>
@@ -182,71 +193,71 @@ const Hero = () => {
   const slide = slides[current];
   const openDetail = () => setDetail({
     badge: slide.badge, title: slide.headline, description: slide.description,
-    icon: slide.icon, accent: "#c4caed", glow: "rgba(196,202,237,.18)", serviceType: slide.serviceType,
+    icon: slide.icon, accent: slide.type === "automation" || slide.type === "chatbot" ? "#FF6D5A" : "#3B82F6", glow: slide.type === "automation" || slide.type === "chatbot" ? "rgba(255,109,90,.25)" : "rgba(59,130,246,.25)", serviceType: slide.serviceType,
   });
 
   return (
-    <section className="relative overflow-hidden border-b border-[#222] bg-[#0a0a0a] text-[#f5f5f5] px-[6%] md:px-[4%] pt-16 md:pt-24 lg:pt-28"
-      style={{ backgroundImage: "linear-gradient(#ffffff05 1px, transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px)", backgroundSize: "72px 72px" }}>
-      <div aria-hidden="true" className="pointer-events-none absolute top-10 md:top-16 left-[2%] w-16 h-12 md:w-[126px] md:h-[86px] border-t border-l border-[#a7acc0]/60" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-10 md:top-16 right-[2%] w-16 h-12 md:w-[126px] md:h-[86px] border-t border-r border-[#a7acc0]/60" />
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#242631] text-[#f5f5f5] px-[6%] md:px-[4%] pt-16 md:pt-24 lg:pt-28"
+      style={{ backgroundImage: "linear-gradient(#ffffff09 1px, transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),radial-gradient(ellipse at 10% 12%,rgba(59,130,246,.23),transparent 55%),radial-gradient(ellipse at 95% 85%,rgba(255,109,90,.20),transparent 54%),linear-gradient(135deg,#252d40 0%,#292a33 55%,#382b33 100%)", backgroundSize: "72px 72px,72px 72px,100% 100%,100% 100%,100% 100%" }}>
+      <div aria-hidden="true" className="pointer-events-none absolute top-10 md:top-16 left-[2%] w-16 h-12 md:w-[126px] md:h-[86px] border-t border-l border-[#3b82f6]/70" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-10 md:top-16 right-[2%] w-16 h-12 md:w-[126px] md:h-[86px] border-t border-r border-[#ff6d5a]/70" />
       <div className="relative mx-auto max-w-[1400px] grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] items-center gap-10 md:gap-6 lg:gap-12 min-h-[480px] pb-10 md:pb-[52px]">
         <div className="min-w-0 text-left">
-          <div className="mb-5 text-[10px] tracking-[0.16em] font-medium uppercase text-[#909090]">SAINTMEDIA · Web &amp; AI Studio</div>
+          <div className="mb-5 text-[10px] tracking-[0.16em] font-medium uppercase text-[#b9becb]">SAINTMEDIA · Web &amp; AI Studio</div>
           <SaintHeroTitle key={language} language={language} />
-          <p className="mt-6 max-w-[440px] text-sm md:text-[15px] leading-[1.7] text-[#909090]">
+          <p className="mt-6 max-w-[440px] text-sm md:text-[15px] leading-[1.7] text-[#b9becb]">
             {el ? "Ιστοσελίδες που λειτουργούν ως ψηφιακή βιτρίνα και αυτοματισμοί AI που σου λύνουν τα χέρια." : "From high-converting websites to custom AI workflows. We design, build, and automate your digital operations so you can focus on scaling."}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
-            <button type="button" onClick={() => openCollaborationModal(slide.serviceType)} className="inline-flex items-center gap-3 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-medium text-[#0a0a0a] hover:bg-[#dedee8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4caed]">
+            <button type="button" onClick={() => openCollaborationModal(slide.serviceType)} className="inline-flex items-center gap-3 min-h-[38px] rounded-[4px] border border-[#3b82f6] bg-[#3b82f6] px-[14px] py-2.5 text-[13px] font-medium text-white hover:bg-[#2563eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c4caed]">
               {el ? "Ξεκίνα το project σου" : "Start your project"} <ArrowRight size={15} />
             </button>
-            <a href="#saint-hero-services" className="inline-flex items-center gap-2 text-[13px] text-[#a2a2a2] hover:text-white">{el ? "Δες τις υπηρεσίες" : "View services"} <span aria-hidden="true">›</span></a>
+            <a href="#saint-hero-services" className="inline-flex items-center gap-2 text-[13px] text-[#d1d5df] hover:text-white">{el ? "Δες τις υπηρεσίες" : "View services"} <span aria-hidden="true">›</span></a>
           </div>
         </div>
         <div id="saint-hero-services" className="relative min-w-0 w-full max-w-[760px] justify-self-end scroll-mt-24">
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse,#b3b7e413,transparent 70%)" }} />
-          <div className="relative overflow-hidden border border-[#292929] rounded-[9px] bg-[#0b0b0b] shadow-[0_0_0_5px_#ffffff03]" style={{ transform: "none" }}>
-            <div className="flex items-center justify-between gap-3 border-b border-[#232323] bg-[#111] px-4 py-3 text-[10px] tracking-wider text-[#858585]">
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse,rgba(59,130,246,.22),transparent 70%)" }} />
+          <div className="relative overflow-hidden border border-white/15 rounded-[9px] bg-[#202431]/90 backdrop-blur-xl shadow-[0_12px_60px_#00000030]" style={{ transform: "none" }}>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/5 px-4 py-3 text-[10px] tracking-wider text-[#b0b4c2]">
               <span className="text-[#e3e3e3] font-medium">SAINTMEDIA</span><span>{el ? "ΥΠΗΡΕΣΙΕΣ" : "SERVICES"}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-              <div className="min-w-0 border-b sm:border-b-0 sm:border-r border-[#232323] p-3 grid grid-cols-2 sm:grid-cols-1 gap-1">
+              <div className="min-w-0 border-b sm:border-b-0 sm:border-r border-white/10 p-3 grid grid-cols-2 sm:grid-cols-1 gap-1">
                 {slides.map((item, index) => (
                   <button type="button" key={item.type} onClick={() => setCurrent(index)} aria-pressed={current === index}
-                    className={`min-w-0 flex items-center justify-between gap-2 border rounded-[3px] px-2.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-[#c4caed] ${current === index ? "border-[#575c70] bg-[#1a1b22] text-[#f5f5f5]" : "border-transparent text-[#909090] hover:border-[#292929] hover:text-white"}`}>
+                    className={`min-w-0 flex items-center justify-between gap-2 border rounded-[3px] px-2.5 py-2.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-[#c4caed] ${current === index ? "border-[#3b82f6]/50 bg-[#3b82f6]/15 text-[#f5f5f5]" : "border-transparent text-[#b9becb] hover:border-white/10 hover:text-white"}`}>
                     <span className="min-w-0 break-words">{item.type === "waiter" || item.type === "booking" ? item.headline : item.badge}</span><span aria-hidden="true" className="shrink-0">›</span>
                   </button>
                 ))}
               </div>
               <div className="min-w-0 p-5 md:p-6 flex flex-col items-start min-h-[290px]">
                 <div className="flex items-center justify-between w-full gap-3 mb-5">
-                  <span className="text-[10px] tracking-wider uppercase text-[#909090]">{slide.badge}</span>
-                  <span className="text-[10px] text-[#777] tabular-nums">{String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+                  <span className="text-[10px] tracking-wider uppercase text-[#b9becb]">{slide.badge}</span>
+                  <span className="text-[10px] text-[#b0b4c2] tabular-nums">{String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
                 </div>
                 <div key={slide.type} className="flex flex-col items-start flex-1 animate-fade-in">
-                  <div className="w-14 h-14 border border-[#292929] rounded-[4px] bg-[#111] flex items-center justify-center mb-5">{slide.icon}</div>
+                  <div className="w-14 h-14 border border-white/10 rounded-[4px] bg-white/5 flex items-center justify-center mb-5">{slide.icon}</div>
                   <h2 className="text-xl md:text-2xl font-medium tracking-tight text-[#f5f5f5] whitespace-pre-line">{slide.headline}</h2>
-                  <p className="mt-3 mb-5 text-[13px] leading-relaxed text-[#909090]">{slide.description}</p>
-                  <button type="button" onClick={openDetail} className="mt-auto inline-flex items-center gap-2 border border-[#343434] rounded-[4px] bg-[#151515] px-3 py-2 text-xs text-[#ddd] hover:border-[#777]">{t.hero.learnMore}<ArrowRight size={14} /></button>
-                  {slide.type === "eshop" && <Link to="/eshop-setup" className="mt-3 text-xs text-[#a2a2a2] underline underline-offset-4 hover:text-white">{t.hero.eshopLink}</Link>}
+                  <p className="mt-3 mb-5 text-[13px] leading-relaxed text-[#b9becb]">{slide.description}</p>
+                  <button type="button" onClick={openDetail} className="mt-auto inline-flex items-center gap-2 border border-white/15 rounded-[4px] bg-white/5 px-3 py-2 text-xs text-[#ddd] hover:border-[#777]">{t.hero.learnMore}<ArrowRight size={14} /></button>
+                  {slide.type === "eshop" && <Link to="/eshop-setup" className="mt-3 text-xs text-[#d1d5df] underline underline-offset-4 hover:text-white">{t.hero.eshopLink}</Link>}
                 </div>
               </div>
             </div>
           </div>
-          <p className="mt-4 text-[10px] tracking-[0.12em] text-[#777] uppercase">{el ? "WEB DEVELOPMENT · AI AUTOMATION · E-COMMERCE" : "WEB DEVELOPMENT · AI AUTOMATION · E-COMMERCE"}</p>
+          <p className="mt-4 text-[10px] tracking-[0.12em] text-[#b0b4c2] uppercase">{el ? "WEB DEVELOPMENT · AI AUTOMATION · E-COMMERCE" : "WEB DEVELOPMENT · AI AUTOMATION · E-COMMERCE"}</p>
         </div>
       </div>
-      <div className="relative mx-auto max-w-[1400px] grid grid-cols-1 sm:grid-cols-2 border-t border-[#222]">
-        <div className="py-5 sm:pr-8 border-b sm:border-b-0 sm:border-r border-[#222]">
-          <span className="text-[10px] uppercase tracking-wider text-[#909090]">{t.hero.forLabel}</span>
+      <div className="relative mx-auto max-w-[1400px] grid grid-cols-1 sm:grid-cols-2 border-t border-white/10">
+        <div className="py-5 sm:pr-8 border-b sm:border-b-0 sm:border-r border-white/10">
+          <span className="text-[10px] uppercase tracking-wider text-[#93c5fd]">{t.hero.forLabel}</span>
           <h3 className="mt-1 text-lg font-medium text-[#f5f5f5]">Startups</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-[#909090]">{el ? "Αυτοματισμοί AI και ιστοσελίδες που μετατρέπουν επισκέπτες σε πελάτες." : "Scale faster with AI workflows and conversion-focused websites."}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#b9becb]">{el ? "Αυτοματισμοί AI και ιστοσελίδες που μετατρέπουν επισκέπτες σε πελάτες." : "Scale faster with AI workflows and conversion-focused websites."}</p>
         </div>
         <div className="py-5 sm:pl-8">
-          <span className="text-[10px] uppercase tracking-wider text-[#909090]">{t.hero.forLabel}</span>
+          <span className="text-[10px] uppercase tracking-wider text-[#ff9a8c]">{t.hero.forLabel}</span>
           <h3 className="mt-1 text-lg font-medium text-[#f5f5f5]">{el ? "Τοπικές Επιχειρήσεις" : "Local Businesses"}</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-[#909090]">{el ? "Έξυπνες ιστοσελίδες που φέρνουν πραγματικούς πελάτες." : "Get found online with smart websites that bring real customers."}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#b9becb]">{el ? "Έξυπνες ιστοσελίδες που φέρνουν πραγματικούς πελάτες." : "Get found online with smart websites that bring real customers."}</p>
         </div>
       </div>
       <CollaborationRequestModal isOpen={modalOpen} onClose={() => setModalOpen(false)} serviceType={modalServiceType} />
