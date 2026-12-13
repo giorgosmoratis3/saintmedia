@@ -81,11 +81,13 @@ const SelectedProjects = () => {
   );
 };
 
+let homeIntroPlayed = false;
+
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const handleLoadingFinished = useCallback(() => setLoading(false), []);
+  const [loading, setLoading] = useState(() => !homeIntroPlayed);
+  const handleLoadingFinished = useCallback(() => { homeIntroPlayed = true; setLoading(false); }, []);
   const { t, language } = useLanguage();
 
   const navItems = [
@@ -112,9 +114,9 @@ const Index = () => {
     <>
       {loading && <LoadingScreen onFinished={handleLoadingFinished} />}
       <SidebarProvider defaultOpen={false}>
-      <div className="min-h-screen flex w-full relative overflow-x-hidden" style={{ background: "var(--gradient-hero)" }}>
+      <div className="min-h-screen flex w-full min-w-0 max-w-full relative overflow-x-clip" style={{ background: "var(--gradient-hero)" }}>
         <AppSidebar />
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-w-0 max-w-full flex flex-col">
           <header
             className={`fixed left-1/2 -translate-x-1/2 z-50 mx-auto rounded-2xl transition-all duration-500 ease-out ${
               isScrolled
@@ -183,7 +185,7 @@ const Index = () => {
             </div>
           </header>
 
-          <main className="flex-1 pt-20 md:pt-24">
+          <main className="flex-1 min-w-0 w-full max-w-full pt-20 md:pt-24">
             <Hero />
             <SelectedProjects />
 
