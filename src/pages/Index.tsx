@@ -38,7 +38,7 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
           <span className="text-xs text-white/40">{domain}</span>
         </div>
       ) : (
-        <img src={domain === "saint.software" ? "https://screenshot2.lovable.dev/lovp_50e14d3jj785wvpgyjb474fgfc/5d45b789db6e50375fab98af2800939e_1797120629302.png" : domain === "devving.space" ? "/devving-thumbnail.webp" : `https://image.thum.io/get/width/1200/crop/800/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`h-full w-full ${domain === "devving.space" ? "object-contain object-center" : "object-cover object-top"} transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none`}/>
+        <img src={domain === "saint.software" ? "https://screenshot2.lovable.dev/lovp_50e14d3jj785wvpgyjb474fgfc/5d45b789db6e50375fab98af2800939e_1797120629302.png" : `https://image.thum.io/get/width/1200/crop/800/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"/>
       )}
     </div>
   );
