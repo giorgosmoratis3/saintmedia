@@ -198,7 +198,7 @@ const ServiceComparison = () => {
         @keyframes sm-caret { 50% { opacity:0; } }
         @media(prefers-reduced-motion:reduce) { .sm-typed::after { display:none; } }
         .sm-compare-copy p { margin:22px auto 0; max-width:440px; font-size:15px; line-height:1.65; color:#b5b5b5; }
-        .sm-compare { --feature:55%; --highlight:18%; position:relative; isolation:isolate; width:100%; min-width:0; max-width:620px; margin:auto; padding:0 0 32px; }
+        .sm-compare { --feature:51%; --highlight:18%; position:relative; isolation:isolate; width:100%; min-width:0; max-width:620px; margin:auto; padding:0 0 32px; }
         .sm-compare::before { content:""; position:absolute; z-index:-1; left:var(--feature); width:var(--highlight); top:0; bottom:0; background:#414141; border-radius:28px; box-shadow:0 10px 24px #0002; }
         .sm-compare-table { width:100%; table-layout:fixed; border-spacing:0; text-align:center; }
         .sm-compare-table thead th { height:88px; font-size:clamp(14px,1.5vw,20px); font-weight:700; color:#f5f5f5; }
@@ -212,7 +212,7 @@ const ServiceComparison = () => {
         .sm-compare-table tbody tr:last-child > * { border-bottom:0; }
         .sm-compare-table tbody td:nth-child(2) { color:white; }
         .sm-compare-table tbody { filter:drop-shadow(0 8px 8px #0002); }
-        @media(max-width:767px) { .sm-compare-layout { grid-template-columns:minmax(0,1fr); gap:28px; } .sm-compare-copy h2 { font-size:clamp(32px,8vw,48px); } .sm-compare-copy p { margin-top:14px; font-size:14px; } .sm-compare { --feature:52%; --highlight:20%; padding-bottom:28px; } .sm-compare::before { border-radius:20px; } .sm-compare-table thead th { height:78px; } .sm-compare-table tbody tr > * { height:57px; padding:8px 5px; } }
+        @media(max-width:767px) { .sm-compare-layout { grid-template-columns:minmax(0,1fr); gap:28px; } .sm-compare-copy h2 { font-size:clamp(32px,8vw,48px); } .sm-compare-copy p { margin-top:14px; font-size:14px; } .sm-compare { --feature:46%; --highlight:20%; padding-bottom:28px; } .sm-compare::before { border-radius:20px; } .sm-compare-table thead th { height:78px; } .sm-compare-table tbody tr > * { height:57px; padding:8px 5px; } }
       `}</style>
       <div className="sm-compare-layout">
         <div className="sm-compare-copy">
@@ -222,7 +222,7 @@ const ServiceComparison = () => {
         <div className="min-w-0"><div className="sm-compare">
         <table className="sm-compare-table">
           <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-14 w-auto max-w-[90%] object-contain md:h-[68px]"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Κόστος / μήνα" : "Costs / per month"}</span></th></tr></thead>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-14 w-auto max-w-[90%] object-contain md:h-[68px]"/></th><th scope="col"><span className="block whitespace-nowrap leading-tight text-[clamp(10px,1.15vw,16px)]">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block whitespace-nowrap text-[clamp(9px,0.8vw,12px)] font-normal text-white/50">{el ? "Κόστος / μήνα" : "Costs / per month"}</span></th></tr></thead>
           <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-7 md:w-7" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
