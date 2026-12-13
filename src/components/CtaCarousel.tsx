@@ -225,7 +225,7 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
         </div>
 
         {/* Dots */}
-        <div className="flex items-center justify-center gap-1 mt-2">
+        <div className="flex items-center justify-center gap-1 mt-6 md:mt-8">
           {slides.map((_, i) => (
             <button
               key={i}
