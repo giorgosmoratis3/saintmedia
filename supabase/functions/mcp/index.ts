@@ -94,8 +94,8 @@ var submit_collaboration_request_default = defineTool4({
   title: "Submit collaboration request",
   description: "Submit a new collaboration request to SaintMedia. The team will follow up on the provided phone number.",
   inputSchema: {
-    service_type: z.string().min(1).describe("The service the user is interested in (e.g. 'Website Setup', 'E-shop', 'AI Automation')."),
-    phone: z.string().min(4).describe("Phone number the SaintMedia team should call back.")
+    service_type: z.string().trim().min(1).max(120).describe("The service the user is interested in (e.g. 'Website Setup', 'E-shop', 'AI Automation')."),
+    phone: z.string().trim().min(4).max(40).describe("Phone number the SaintMedia team should call back.")
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   handler: async ({ service_type, phone }) => {
@@ -104,15 +104,15 @@ var submit_collaboration_request_default = defineTool4({
       process.env.SUPABASE_PUBLISHABLE_KEY,
       { auth: { persistSession: false, autoRefreshToken: false } }
     );
-    const { data, error } = await supabase.from("collaboration_requests").insert({ service_type, phone }).select("id, created_at").single();
+    const { error } = await supabase.from("collaboration_requests").insert({ service_type, phone });
     if (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
+      return { content: [{ type: "text", text: "Unable to submit request." }], isError: true };
     }
     return {
       content: [
-        { type: "text", text: `Collaboration request submitted. Reference: ${data.id}` }
+        { type: "text", text: "Collaboration request submitted." }
       ],
-      structuredContent: { request: data }
+      structuredContent: { submitted: true }
     };
   }
 });
@@ -126,7 +126,7 @@ var subscribe_newsletter_default = defineTool5({
   title: "Subscribe to newsletter",
   description: "Subscribe an email address to the SaintMedia newsletter.",
   inputSchema: {
-    email: z2.string().email().describe("Email address to subscribe.")
+    email: z2.string().trim().email().max(254).describe("Email address to subscribe.")
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async ({ email }) => {
@@ -135,9 +135,9 @@ var subscribe_newsletter_default = defineTool5({
       process.env.SUPABASE_PUBLISHABLE_KEY,
       { auth: { persistSession: false, autoRefreshToken: false } }
     );
-    const { error } = await supabase.from("newsletter_subscribers").insert({ email });
+    const { error } = await supabase.from("newsletter_subscribers").insert({ email: email.toLowerCase() });
     if (error && !/duplicate|unique/i.test(error.message)) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
+      return { content: [{ type: "text", text: "Unable to subscribe." }], isError: true };
     }
     return {
       content: [{ type: "text", text: `Subscribed ${email} to the SaintMedia newsletter.` }],
