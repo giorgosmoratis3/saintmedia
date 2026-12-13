@@ -15,11 +15,11 @@ interface PageLayoutProps {
 
 const PageLayout = ({ children, showFooter = true }: PageLayoutProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const navItems = [
     { title: t.nav.home, url: "/" },
-    { title: t.nav.services, url: "/services" },
+    { title: language === "el" ? "Πώς λειτουργεί" : "How it works", url: "/how-it-works" },
     { title: t.nav.eshopSetup, url: "/eshop-setup" },
     { title: t.nav.websiteSetup, url: "/website-setup" },
     { title: t.nav.affiliate, url: "/affiliate" },
