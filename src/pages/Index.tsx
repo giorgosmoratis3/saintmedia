@@ -164,13 +164,18 @@ const ServiceComparison = () => {
     ["AI Automations", 79],
   ];
   return (
-    <section aria-label={el ? "Σύγκριση δυνατοτήτων" : "Service comparison"} className="relative px-5 py-10 md:px-8 md:py-16">
+    <section aria-label={el ? "Σύγκριση δυνατοτήτων" : "Service comparison"} className="relative px-5 py-12 md:px-8 md:py-20">
       <style>{`
-        .sm-compare { --feature:57%; --highlight:17%; position:relative; isolation:isolate; max-width:860px; margin:auto; padding:0 0 42px; }
+        .sm-compare-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:center; gap:clamp(32px,5vw,76px); max-width:1200px; margin:auto; }
+        .sm-compare-copy { text-align:center; min-width:0; }
+        .sm-compare-copy h2 { font-size:clamp(36px,4.3vw,72px); font-weight:800; letter-spacing:-.045em; line-height:1.04; color:#fafafa; margin:0; }
+        .sm-compare-copy h2 span { display:block; color:#a3a3a3; }
+        .sm-compare-copy p { margin:22px auto 0; max-width:440px; font-size:15px; line-height:1.65; color:#b5b5b5; }
+        .sm-compare { --feature:55%; --highlight:18%; position:relative; isolation:isolate; width:100%; min-width:0; max-width:620px; margin:auto; padding:0 0 32px; }
         .sm-compare::before { content:""; position:absolute; z-index:-1; left:var(--feature); width:var(--highlight); top:0; bottom:0; background:#414141; border-radius:28px; box-shadow:0 10px 24px #0002; }
         .sm-compare-table { width:100%; table-layout:fixed; border-spacing:0; text-align:center; }
-        .sm-compare-table thead th { height:104px; font-size:clamp(15px,2.4vw,27px); font-weight:700; color:#f5f5f5; }
-        .sm-compare-table tbody tr > * { height:65px; padding:10px 12px; font-size:clamp(12px,1.8vw,22px); font-weight:400; border-bottom:1px solid #ffffff18; }
+        .sm-compare-table thead th { height:88px; font-size:clamp(14px,1.5vw,20px); font-weight:700; color:#f5f5f5; }
+        .sm-compare-table tbody tr > * { height:49px; padding:8px 8px; font-size:clamp(12px,1.15vw,17px); font-weight:400; border-bottom:1px solid #ffffff18; }
         .sm-compare-table tbody th,.sm-compare-table tbody td:last-child { background:#222222; }
         .sm-compare-table tbody td:last-child { color:#bdbdbd; }
         .sm-compare-table tbody tr:first-child th { border-top-left-radius:24px; }
@@ -180,16 +185,21 @@ const ServiceComparison = () => {
         .sm-compare-table tbody tr:last-child > * { border-bottom:0; }
         .sm-compare-table tbody td:nth-child(2) { color:white; }
         .sm-compare-table tbody { filter:drop-shadow(0 8px 8px #0002); }
-        @media(max-width:767px) { .sm-compare { --feature:52%; --highlight:20%; padding-bottom:28px; } .sm-compare::before { border-radius:20px; } .sm-compare-table thead th { height:78px; } .sm-compare-table tbody tr > * { height:57px; padding:8px 5px; } }
+        @media(max-width:767px) { .sm-compare-layout { grid-template-columns:minmax(0,1fr); gap:28px; } .sm-compare-copy h2 { font-size:clamp(32px,8vw,48px); } .sm-compare-copy p { margin-top:14px; font-size:14px; } .sm-compare { --feature:52%; --highlight:20%; padding-bottom:28px; } .sm-compare::before { border-radius:20px; } .sm-compare-table thead th { height:78px; } .sm-compare-table tbody tr > * { height:57px; padding:8px 5px; } }
       `}</style>
-      <div className="sm-compare">
+      <div className="sm-compare-layout">
+        <div className="sm-compare-copy">
+          <h2>{el ? "ΠΕΡΙΣΣΟΤΕΡΗ ΑΞΙΑ." : "MORE VALUE."}<span>{el ? "ΛΙΓΟΤΕΡΑ ΜΗΝΙΑΙΑ ΚΟΣΤΗ." : "FEWER MONTHLY COSTS."}</span></h2>
+          <p>{el ? "Συνδύασε την ιστοσελίδα, τις διασυνδέσεις και τους αυτοματισμούς σου σε μία λύση, προσαρμοσμένη στην επιχείρησή σου." : "Bring your website, integrations and automations together in one solution, tailored to your business."}</p>
+        </div>
+        <div className="min-w-0"><div className="sm-compare">
         <table className="sm-compare-table">
           <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-16 w-auto max-w-[90%] object-contain md:h-20"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Κόστος / μήνα" : "Costs / month"}</span></th></tr></thead>
-          <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-14 w-auto max-w-[90%] object-contain md:h-[68px]"/></th><th scope="col"><span className="block leading-tight">{el ? "Άλλα agencies" : "Other agencies"}</span><span className="mt-1 block text-xs font-normal text-white/50">{el ? "Κόστος / μήνα" : "Costs / month"}</span></th></tr></thead>
+          <tbody>{rows.map(([feature, price]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-7 md:w-7" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Ανάλογα με το πακέτο" : "Subject to package"}</span></td><td><span className="font-medium tabular-nums">€{price}/{el ? "μήνα" : "m"}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Ενδεικτικά κόστη. Οι παροχές εξαρτώνται από το πακέτο." : "Estimated costs. Services vary by package."}</p>
+      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Ενδεικτικά κόστη. Οι παροχές εξαρτώνται από το πακέτο." : "Estimated costs. Services vary by package."}</p></div></div>
     </section>
   );
 };
