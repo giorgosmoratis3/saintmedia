@@ -60,6 +60,7 @@ const ServicesWaveMarquee = ({ tools = false }: { tools?: boolean }) => {
         .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:30px 0; --sm-wave:#dedee2; }
         .sm-wave-tools { --sm-wave:#28282b; padding:24px 0; }
         .sm-home-packages > section { padding-top:40px; padding-bottom:40px; }
+        .sm-home-packages > section > .section-padding { padding-top:0; padding-bottom:0; }
         .sm-home-tools > section { padding-top:40px; }
         @media(max-width:767px) { .sm-home-packages > section { padding-top:32px; padding-bottom:32px; } .sm-home-tools > section { padding-top:32px; } }
         .sm-wave-tools .sm-wave-layer-0 { fill:#353539; opacity:.65; }
