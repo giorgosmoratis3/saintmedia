@@ -44,8 +44,8 @@ const PageLayout = ({ children, showFooter = true }: PageLayoutProps) => {
           <header
             className={`fixed left-1/2 -translate-x-1/2 z-50 mx-auto rounded-2xl transition-all duration-500 ease-out ${
               isScrolled
-                ? "py-2 top-2 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-5xl shadow-2xl"
-                : "py-3 top-4 w-[calc(100%-2rem)] md:w-[calc(100%-2rem)] max-w-[calc(100%-2rem)]"
+                ? "py-2 top-2 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-5xl shadow-2xl lg:!w-[calc(100%-28px)] lg:!max-w-[940px] lg:!h-[54px] lg:!py-0 lg:!top-[8px]"
+                : "py-3 top-4 w-[calc(100%-2rem)] md:w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] lg:!w-[calc(100%-40px)] lg:!max-w-[1180px] lg:!h-[72px] lg:!py-0 lg:!top-[22px]"
             }`}
             style={{
               background: isScrolled
@@ -59,15 +59,15 @@ const PageLayout = ({ children, showFooter = true }: PageLayoutProps) => {
                 : "0 4px 16px hsl(0 0% 0% / 0.1), inset 0 1px 0 hsl(0 0% 100% / 0.1)",
             }}
           >
-            <div className="flex items-center justify-between px-4 md:px-6">
+            <div className="flex h-full items-center justify-between px-4 md:px-6 lg:pl-[23px] lg:pr-3">
               <Link to="/" className="flex items-center gap-2 md:gap-3">
                 <img
                   src={saintmediaLogo}
                   alt="SaintMedia"
-                  className={`w-auto transition-all duration-300 ${isScrolled ? "h-8 md:h-10" : "h-10 md:h-12"}`}
+                  className={`w-auto transition-all duration-300 lg:!h-8 lg:shrink-0 ${isScrolled ? "h-8 md:h-10" : "h-10 md:h-12"}`}
                 />
                 <span
-                  className={`font-bold text-background transition-all duration-300 ${
+                  className={`font-bold whitespace-nowrap text-background transition-all duration-300 lg:!text-[18px] ${
                     isScrolled ? "text-sm sm:text-base md:text-lg" : "text-base sm:text-lg md:text-xl"
                   }`}
                 >
@@ -75,15 +75,15 @@ const PageLayout = ({ children, showFooter = true }: PageLayoutProps) => {
                 </span>
               </Link>
 
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-center gap-3 lg:gap-2">
                 {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center gap-0.5">
+                <nav className="hidden lg:flex items-center gap-0.5 whitespace-nowrap">
                   {navItems.map((item) => (
                     <Link
                       key={item.url}
                       to={item.url}
-                      className={`px-3 lg:px-4 text-background/70 hover:text-background transition-all duration-300 font-medium rounded-lg hover:bg-background/10 ${
-                        isScrolled ? "py-1.5 text-sm" : "py-2 text-sm"
+                      className={`px-3 lg:px-2 text-background/70 hover:text-background transition-all duration-300 font-medium rounded-lg hover:bg-background/10 ${
+                        isScrolled ? "py-1.5 text-sm lg:text-[12px]" : "py-2 text-sm lg:text-[13px]"
                       }`}
                     >
                       {item.title}
