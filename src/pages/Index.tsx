@@ -21,10 +21,10 @@ import FaqSection from "@/components/FaqSection";
 
 const projectSites = [
   { domain: "saint.software", name: "Saint Theme" },
-  { domain: "devving.space", name: "Devving" },
   { domain: "bekeridistravel.gr", name: "Bekeridis Travel" },
   { domain: "fr-xaleplis.gr", name: "FR Xaleplis" },
   { domain: "topatriko-aigio.gr", name: "To Patriko" },
+  { domain: "devving.space", name: "Devving Space" },
   { domain: "csstavrianou.com", name: "CS Stavrianou" },
 ];
 
