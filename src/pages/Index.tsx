@@ -198,7 +198,7 @@ const ServiceComparison = () => {
       `}</style>
       <div className="sm-compare-layout">
         <div className="sm-compare-copy">
-          <h2 className="sm-savings-title"><span className="sm-savings-line">{el ? "ΕΞΟΙΚΟΝΟΜΗΣΕ ΕΩΣ" : "SAVE UP TO"}</span>{" "}<span className="sm-savings-line"><span className="hero-shimmer-red motion-reduce:animate-none">€342</span><small className="block mt-1 text-[10px] font-medium tracking-normal text-white/50">{el ? "Ενδεικτική εξοικονόμηση" : "Estimated savings"}</small></span>{" "}<span className="sm-savings-line">{el ? "ΤΟΝ ΜΗΝΑ" : "PER MONTH"}</span></h2>
+          <h2 className="sm-savings-title"><span className="sm-savings-line">{el ? "ΕΞΟΙΚΟΝΟΜΗΣΕ ΕΩΣ" : "SAVE UP TO"}</span>{" "}<span className="sm-savings-line"><span className="hero-shimmer-red motion-reduce:animate-none">€342</span></span>{" "}<span className="sm-savings-line">{el ? "ΤΟΝ ΜΗΝΑ" : "PER MONTH"}</span></h2>
           <p>{el ? "Αντικατάστησε τις ξεχωριστές συνδρομές με μία ολοκληρωμένη ψηφιακή λύση." : "Replace separate service subscriptions with one tailored digital solution."}</p>
         </div>
         <div className="min-w-0"><div className="sm-compare">
