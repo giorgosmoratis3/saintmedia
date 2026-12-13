@@ -10,75 +10,79 @@ import n8nLogo from "@/assets/n8n-logo.png";
 
 type SlideType = "website" | "eshop" | "email" | "qrmenu" | "waiter" | "booking" | "automation" | "chatbot";
 
-// Devving-style two-line typewriter, retaining the original localized copy.
+// Devving-style typewriter with rotating localized messages.
 const SaintHeroTitle = ({ language }: { language: string }) => {
-  const lines = language === "el"
-    ? ["Web Development & AI Automation", "που επιταχύνουν την επιχείρησή σου."]
-    : ["Smart Web Development & AI Automation", "for fast-growing companies."];
-  const [visible, setVisible] = useState<[number, number]>([lines[0].length, lines[1].length]);
+  const messages = language === "el"
+    ? [
+        ["Smart Web Development.", "Ιστοσελίδες που ξεχωρίζουν."],
+        ["AI Automation.", "Λιγότερη δουλειά. Περισσότερος χρόνος."],
+        ["E-Commerce Solutions.", "Το επόμενο βήμα για την επιχείρησή σου."],
+        ["Intelligent AI Chatbots.", "Έξυπνη επικοινωνία με τους πελάτες σου."],
+      ]
+    : [
+        ["Smart Web Development.", "Websites built to stand out."],
+        ["AI Automation.", "Work smarter. Scale faster."],
+        ["E-Commerce Solutions.", "Build your next online store."],
+        ["Intelligent AI Chatbots.", "Connect with your customers."],
+      ];
+  const [frame, setFrame] = useState({ index: 0, first: messages[0][0].length, second: messages[0][1].length });
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const first = Array.from(lines[0]);
-    const second = Array.from(lines[1]);
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
-    let a = 0, b = 0;
+    let index = 0, first = 0, second = 0;
     const schedule = (fn: () => void, delay: number) => {
       timer = setTimeout(() => { if (!stopped) fn(); }, delay);
     };
-    const show = () => setVisible([a, b]);
+    const show = () => setFrame({ index, first, second });
+    const length = (line: number) => Array.from(messages[index][line]).length;
     const eraseFirst = () => {
-      if (a > 0) { a--; show(); schedule(eraseFirst, 52); }
-      else schedule(typeFirst, 300);
+      if (first > 0) { first--; show(); schedule(eraseFirst, 52); }
+      else {
+        index = (index + 1) % messages.length;
+        show();
+        schedule(typeFirst, 300);
+      }
     };
     const eraseSecond = () => {
-      if (b > 0) { b--; show(); schedule(eraseSecond, 52); }
+      if (second > 0) { second--; show(); schedule(eraseSecond, 52); }
       else schedule(eraseFirst, 180);
     };
     const typeSecond = () => {
-      if (b < second.length) { b++; show(); schedule(typeSecond, 58); }
-      else schedule(eraseSecond, 230 + 1900);
+      if (second < length(1)) { second++; show(); schedule(typeSecond, 58); }
+      else schedule(eraseSecond, 2300);
     };
     const typeFirst = () => {
-      if (a < first.length) { a++; show(); schedule(typeFirst, 58); }
+      if (first < length(0)) { first++; show(); schedule(typeFirst, 58); }
       else schedule(typeSecond, 230);
     };
     const restart = () => {
       clearTimeout(timer);
-      if (media.matches) { a = first.length; b = second.length; show(); }
-      else { a = 0; b = 0; show(); schedule(typeFirst, 180); }
+      index = 0;
+      if (media.matches) { first = length(0); second = length(1); show(); }
+      else { first = 0; second = 0; show(); schedule(typeFirst, 180); }
     };
     restart();
     media.addEventListener("change", restart);
     return () => { stopped = true; clearTimeout(timer); media.removeEventListener("change", restart); };
   }, [language]);
 
-  const renderLine = (line: string, count: number) => {
-    const keywords = [
-      { text: "Web Development", className: "hero-shimmer-blue" },
-      { text: "AI Automation", className: "hero-shimmer-red" },
-    ];
-    const parts = line.split(/(Web Development|AI Automation)/g);
-    let remaining = count;
-    return parts.map((part, index) => {
-      const chars = Array.from(part);
-      const shown = chars.slice(0, Math.max(0, remaining)).join("");
-      remaining -= chars.length;
-      const keyword = keywords.find((item) => item.text === part);
-      return <span key={index} className={keyword ? keyword.className + " motion-reduce:animate-none" : undefined}>{shown}</span>;
-    });
-  };
+  const colors = ["hero-shimmer-blue", "hero-shimmer-red", "hero-shimmer-blue", "hero-shimmer-red"];
+  const lines = messages[frame.index] || messages[0];
 
   return (
-    <h1 className="text-[clamp(2rem,4vw,3.75rem)] font-bold leading-[1.1] tracking-tight text-white"
-        aria-label={lines.join(" ")}>
-      {lines.map((line, index) => (
-        <span key={index} aria-hidden="true"
-          className={`relative block ${index === 1 ? "text-white" : ""}`}>
-          <span className="invisible block">{renderLine(line, Array.from(line).length)}</span>
-          <span className="absolute inset-0">
-            {renderLine(line, visible[index])}
+    <h1 className="text-[clamp(1.75rem,3.3vw,3rem)] font-bold leading-[1.13] tracking-tight text-white"
+        aria-label={messages[0].join(" ")}>
+      {[0, 1].map((lineIndex) => (
+        <span key={lineIndex} aria-hidden="true" className="relative grid">
+          {messages.map((message, index) => (
+            <span key={index} className="invisible col-start-1 row-start-1 block">{message[lineIndex]}</span>
+          ))}
+          <span className="col-start-1 row-start-1 block">
+            <span className={lineIndex === 0 ? colors[frame.index] + " !inline motion-reduce:animate-none" : "text-white"}>
+              {Array.from(lines[lineIndex]).slice(0, lineIndex === 0 ? frame.first : frame.second).join("")}
+            </span>
           </span>
         </span>
       ))}
