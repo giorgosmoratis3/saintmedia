@@ -58,7 +58,7 @@ const TechnologyMarquee = ({ business = false }: { business?: boolean }) => {
         .sm-tech-marquee { position:relative; isolation:isolate; overflow:hidden; padding:24px 0; color:#fafafa; }
         .sm-tech-marquee-window { position:relative; overflow:hidden; background:#292929; padding:15px 0; }
         .sm-tech-marquee-track { display:flex; width:max-content; animation:sm-tech-marquee-scroll 32s linear infinite; }
-        .sm-business-marquee .sm-tech-marquee-track { animation-duration:65s; }
+        .sm-business-marquee .sm-tech-marquee-track { animation-duration:65s; animation-direction:reverse; }
         .sm-tech-marquee-group { display:flex; flex:none; gap:64px; padding-right:64px; white-space:nowrap; font-size:15px; line-height:1.2; font-weight:700; }
         .sm-tech-marquee-edge { position:absolute; left:0; right:0; top:0; height:26px; overflow:hidden; pointer-events:none; color:#292929; }
         .sm-tech-marquee-edge.bottom { top:auto; bottom:0; transform:rotate(180deg); }
