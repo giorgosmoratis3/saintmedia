@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import saintmediaLogo from "@/assets/saintmedia-logo-white.png";
 import devvingThumbnailAsset from "@/assets/devving-space-thumbnail.webp.asset.json";
 import { Button } from "@/components/ui/button";
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone, ArrowRight, Pin } from "lucide-react";
 import CollaborationRequestModal from "@/components/CollaborationRequestModal";
 
 import ToolsLogos from "@/components/ToolsLogos";
@@ -132,7 +132,7 @@ const SelectedProjects = () => {
           setActive(closest.index);
         }}>
           {projectSites.map((site,index) => <a key={site.domain} href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="saint-project-card group block w-full min-w-0 shrink-0 basis-full snap-start md:w-[320px] md:basis-[320px] lg:w-[360px] lg:basis-[360px] overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)] hover:border-white/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/60" style={{animationDelay:`${index*150}ms`}}>
-            <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-5 py-3.5"><span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"/><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"/><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]"/><span className="ml-2 text-xs text-white/60 truncate">{site.domain}</span></div>
+            <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[.045] px-5 py-3.5"><span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"/><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"/><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]"/><span className="ml-2 text-xs text-white/60 truncate">{site.domain}</span>{site.domain === "saint.software" && <span className="ml-auto flex shrink-0 items-center text-white/75" title={el ? "Καρφιτσωμένο έργο" : "Pinned project"} aria-label={el ? "Καρφιτσωμένο έργο" : "Pinned project"}><Pin className="h-4 w-4 rotate-45" aria-hidden="true" /></span>}</div>
             <ProjectThumbnail domain={site.domain} name={site.name}/>
             <div className="flex items-center justify-between gap-3 p-4 border-t border-white/10"><div className="min-w-0"><span className="block text-lg font-semibold tracking-tight text-white/90 truncate">{site.name}</span><span className="block mt-1 text-sm text-white/50 truncate">{site.domain}</span></div><span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#fafafa] text-[#0a0a0a] px-3 py-2 text-xs group-hover:bg-[#dedee8] transition-colors">{el ? "Προβολή" : "View website"}</span></div>
           </a>)}
