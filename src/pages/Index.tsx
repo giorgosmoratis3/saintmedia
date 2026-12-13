@@ -6,6 +6,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Link } from "react-router-dom";
 import saintmediaLogo from "@/assets/saintmedia-logo-white.png";
+import devvingThumbnailAsset from "@/assets/devving-space-thumbnail.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { Phone, ArrowRight } from "lucide-react";
 import CollaborationRequestModal from "@/components/CollaborationRequestModal";
@@ -38,7 +39,7 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
           <span className="text-xs text-white/40">{domain}</span>
         </div>
       ) : (
-        <img src={domain === "saint.software" ? "https://screenshot2.lovable.dev/lovp_50e14d3jj785wvpgyjb474fgfc/5d45b789db6e50375fab98af2800939e_1797120629302.png" : domain === "devving.space" ? "/devving-hero-screenshot.webp" : `https://image.thum.io/get/width/1200/crop/800/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`h-full w-full ${domain === "devving.space" ? "object-contain object-center" : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"}`}/>
+        <img src={domain === "saint.software" ? "https://screenshot2.lovable.dev/lovp_50e14d3jj785wvpgyjb474fgfc/5d45b789db6e50375fab98af2800939e_1797120629302.png" : domain === "devving.space" ? devvingThumbnailAsset.url : `https://image.thum.io/get/width/1200/crop/800/noanimate/https://${domain}/`} alt={`${name} website preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`h-full w-full ${domain === "devving.space" ? "object-contain object-center" : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"}`}/>
       )}
     </div>
   );
