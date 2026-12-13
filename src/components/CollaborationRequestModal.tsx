@@ -56,10 +56,6 @@ const CollaborationRequestModal = ({ isOpen, onClose, serviceType }: Collaborati
       });
       if (error) throw error;
       
-      // Trigger push notification to admins (fire and forget)
-      supabase.functions.invoke("send-push", {
-        body: { name: name.trim(), service_type: selectedService },
-      }).catch(console.error);
       
       toast.success(t.modal.successMsg);
       setName(""); setEmail(""); setPhone(""); setMessage(""); setSelectedService(""); onClose();

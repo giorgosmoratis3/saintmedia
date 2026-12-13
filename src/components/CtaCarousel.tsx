@@ -35,9 +35,6 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
       } else {
         toast.success(t.newsletter?.success || "Successfully subscribed!");
         setEmail("");
-        supabase.functions.invoke("send-push", {
-          body: { name: email.trim(), service_type: "Newsletter Signup" },
-        }).catch(console.error);
       }
     } catch (error) {
       console.error("Newsletter signup error:", error);

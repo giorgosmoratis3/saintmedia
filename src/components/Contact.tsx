@@ -69,10 +69,6 @@ const Contact = () => {
 
       if (error) throw error;
 
-      // Notify admins
-      supabase.functions.invoke("send-push", {
-        body: { name: validatedData.name, service_type: "Φόρμα Επικοινωνίας" },
-      }).catch(console.error);
 
       toast({ title: t.contact.successTitle, description: t.contact.successDesc });
       setFormData({ name: "", email: "", phone: "", business: "", message: "" });

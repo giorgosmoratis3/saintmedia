@@ -25,7 +25,14 @@ serve(async (req) => {
       .eq("id", "vapid")
       .single();
 
-    if (configError || !config) {
+    const provided = req.headers.get("x-dispatch-secret") ?? "";
+    if (configError || !config || !config.dispatch_secret || provided.length !== config.dispatch_secret.length || provided !== config.dispatch_secret) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (!config.private_key) {
       console.log("No VAPID config found, skipping push notifications");
       return new Response(JSON.stringify({ accepted: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

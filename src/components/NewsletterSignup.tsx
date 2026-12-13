@@ -34,10 +34,6 @@ const NewsletterSignup = () => {
         toast.success(t.newsletter?.success || "Successfully subscribed!");
         setEmail("");
         
-        // Notify admins
-        supabase.functions.invoke("send-push", {
-          body: { name: email.trim(), service_type: "Newsletter Signup" },
-        }).catch(console.error);
       }
     } catch (error) {
       console.error("Newsletter signup error:", error);

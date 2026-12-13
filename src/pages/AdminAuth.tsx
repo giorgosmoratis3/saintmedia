@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
@@ -14,6 +15,9 @@ const AdminAuth = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const safeNext = oauthReturnPath(searchParams.get("next"));
+  const returnTo = safeNext === "/" ? "/admin" : safeNext;
   const { toast } = useToast();
 
   const loginSchema = z.object({
@@ -50,7 +54,7 @@ const AdminAuth = () => {
       .maybeSingle();
 
     if (data) {
-      navigate("/admin");
+      navigate(returnTo);
     }
   };
 
@@ -90,7 +94,7 @@ const AdminAuth = () => {
             .maybeSingle();
 
           if (roleData) {
-            navigate("/admin");
+            navigate(returnTo);
           } else {
             await supabase.auth.signOut();
             toast({

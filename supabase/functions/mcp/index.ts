@@ -3,7 +3,7 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/tools/list-packages.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
@@ -147,11 +147,16 @@ var subscribe_newsletter_default = defineTool5({
 });
 
 // src/lib/mcp/index.ts
+var projectRef = "ngcgmecxrdgvzgzyorjw";
 var mcp_default = defineMcp({
-  name: "saintmedia-mcp",
-  title: "SaintMedia MCP",
+  name: "saintmedia-gr",
+  title: "saintmedia.gr",
   version: "0.1.0",
   instructions: "Tools for the SaintMedia web & AI studio: browse service packages and portfolio projects, get contact info, submit collaboration requests, and subscribe to the newsletter.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated"
+  }),
   tools: [
     list_packages_default,
     list_portfolio_default,

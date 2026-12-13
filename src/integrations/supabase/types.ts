@@ -342,6 +342,7 @@ export type Database = {
       push_config: {
         Row: {
           created_at: string
+          dispatch_secret: string
           id: string
           private_key: string
           public_key: string
@@ -349,12 +350,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          dispatch_secret?: string
           id?: string
           private_key: string
           public_key: string
         }
         Update: {
           created_at?: string
+          dispatch_secret?: string
           id?: string
           private_key?: string
           public_key?: string

@@ -3,13 +3,17 @@
   "sdk_version": "0.20.1",
   "path": "/functions/v1/mcp",
   "auth": {
-    "type": "none"
+    "type": "oauth",
+    "issuer": "https://ngcgmecxrdgvzgzyorjw.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
   },
   "mcp": {
     "server": {
-      "name": "saintmedia-mcp",
+      "name": "saintmedia-gr",
       "version": "0.1.0",
-      "title": "SaintMedia MCP"
+      "title": "saintmedia.gr"
     },
     "tools": [
       {

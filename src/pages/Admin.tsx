@@ -1557,16 +1557,13 @@ const Admin = () => {
                   size="sm"
                   className="flex-1 text-red-400 hover:text-red-300 hover:bg-red-500/10"
                   onClick={() => {
-                    const pin = prompt("Εισάγετε PIN για διαγραφή:");
-                    if (pin === "2222") {
+                    if (confirm("Σίγουρα θέλετε να γίνει διαγραφή;")) {
                       (async () => {
                         await supabase.from("newsletter_subscribers" as any).delete().eq("id", selectedEmail.id);
                         setNewsletterSubs(newsletterSubs.filter(s => s.id !== selectedEmail.id));
                         setSelectedEmail(null);
                         toast({ title: "Διαγράφηκε!", description: "Ο συνδρομητής αφαιρέθηκε." });
                       })();
-                    } else if (pin !== null) {
-                      toast({ title: "Λάθος PIN", description: "Η διαγραφή ακυρώθηκε.", variant: "destructive" });
                     }
                   }}
                 >
@@ -1632,12 +1629,9 @@ const Admin = () => {
                   size="sm"
                   className="w-full text-red-400 hover:text-red-300 hover:bg-red-500/10"
                   onClick={() => {
-                    const pin = prompt("Εισάγετε PIN για διαγραφή:");
-                    if (pin === "2222") {
+                    if (confirm("Σίγουρα θέλετε να γίνει διαγραφή;")) {
                       deleteCollabRequest(selectedCollab.id);
                       setSelectedCollab(null);
-                    } else if (pin !== null) {
-                      toast({ title: "Λάθος PIN", description: "Η διαγραφή ακυρώθηκε.", variant: "destructive" });
                     }
                   }}
                 >
@@ -1701,12 +1695,9 @@ const Admin = () => {
                   size="sm"
                   className="w-full text-red-400 hover:text-red-300 hover:bg-red-500/10"
                   onClick={() => {
-                    const pin = prompt("Εισάγετε PIN για διαγραφή:");
-                    if (pin === "2222") {
+                    if (confirm("Σίγουρα θέλετε να γίνει διαγραφή;")) {
                       deleteSubmission(selectedSubmission.id);
                       setSelectedSubmission(null);
-                    } else if (pin !== null) {
-                      toast({ title: "Λάθος PIN", description: "Η διαγραφή ακυρώθηκε.", variant: "destructive" });
                     }
                   }}
                 >
