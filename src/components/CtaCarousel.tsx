@@ -113,7 +113,7 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 }}
               >
                 <div
-                  className="rounded-2xl md:rounded-3xl p-5 md:p-8 flex flex-col items-center text-center gap-3"
+                  className="rounded-2xl md:rounded-3xl p-5 md:p-8 min-h-[232px] md:min-h-[248px] flex flex-col justify-center items-center text-center gap-3"
                   style={{
                     background:
                       "linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.03) 100%)",
@@ -125,94 +125,31 @@ const CtaCarousel = ({ onOpenModal }: { onOpenModal: () => void }) => {
                         : "0 4px 16px hsl(0 0% 0% / 0.1)",
                   }}
                 >
-                  {slide.id === "newsletter" ? (
-                    <>
-                      <div
-                        className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center"
-                        style={{
-                          background: "linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.04) 100%)",
-                          border: "1px solid hsl(0 0% 100% / 0.1)",
-                        }}
-                      >
-                        <img src={gmailLogo} alt="Gmail" className="w-6 h-6 md:w-8 md:h-8 object-contain" />
-                      </div>
-                      <h3 className="text-base md:text-xl font-bold text-white leading-tight">
-                        {t.newsletter?.title || "Stay in the loop"}
-                      </h3>
-                      <p className="text-white/50 text-xs md:text-sm max-w-xs">
-                        {t.newsletter?.subtitle || "Get the latest tips, offers & updates"}
-                      </p>
-                      {pos === "center" && (
-                        <form onSubmit={handleNewsletterSubmit} className="flex gap-2 w-full max-w-xs mt-1">
-                          <Input
-                            type="email"
-                            placeholder={t.newsletter?.placeholder || "your@email.com"}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-primary flex-1 h-9 text-sm"
-                          />
-                          <Button type="submit" disabled={isSubmitting} variant="hero" size="sm" className="flex-shrink-0">
-                            {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-                          </Button>
-                        </form>
-                      )}
-                    </>
-                  ) : slide.id === "cta" ? (
-                    <>
-                      <div
-                        className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center"
-                        style={{
-                          background: "linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.04) 100%)",
-                          border: "1px solid hsl(0 0% 100% / 0.1)",
-                        }}
-                      >
-                        <Handshake className="w-6 h-6 md:w-8 md:h-8 text-white/60" strokeWidth={1.5} />
-                      </div>
-                      <h3 className="text-base md:text-xl font-bold text-white leading-tight">
-                        {t.indexCta.title}
-                      </h3>
-                      <p className="text-white/50 text-xs md:text-sm max-w-xs">
-                        {t.indexCta.subtitle}
-                      </p>
-                      {pos === "center" && (
-                        <Button
-                          variant="hero"
-                          size="sm"
-                          onClick={(e) => { e.stopPropagation(); onOpenModal(); }}
-                          className="group mt-1"
-                        >
-                          {t.indexCta.title}
-                          <ArrowRight className="w-3 h-3 ml-1.5 transition-transform group-hover:translate-x-1" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                    {slide.id === "newsletter" ? <img src={gmailLogo} alt="" className="h-4 w-4 object-contain"/> : slide.id === "cta" ? <Handshake size={16} strokeWidth={1.6} className="text-white/70"/> : <img src={googleMeetLogo} alt="" className="h-4 w-4 object-contain"/>}
+                    <span className="text-[11px] font-medium tracking-wide text-white/70">{slide.id === "newsletter" ? "Newsletter" : slide.id === "cta" ? (language === "el" ? "Συνεργασία" : "Collaboration") : "Google Meet"}</span>
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-white leading-tight">
+                    {slide.id === "newsletter" ? (language === "el" ? "Μείνε ενημερωμένος." : "Stay in the loop.") : slide.id === "cta" ? (language === "el" ? "Ας χτίσουμε κάτι μαζί." : "Let's build something together.") : (language === "el" ? "Ας μιλήσουμε για το project σου." : "Let's talk about your project.")}
+                  </h3>
+                  <p className="text-white/65 text-xs md:text-sm leading-relaxed max-w-sm">
+                    {slide.id === "newsletter" ? (language === "el" ? "Νέα, ιδέες και ενημερώσεις για την ψηφιακή ανάπτυξη της επιχείρησής σου." : "Get insights, news and updates to help your business grow online.") : slide.id === "cta" ? (language === "el" ? "Πες μας τι χρειάζεσαι και θα βρούμε τη σωστή λύση για την επιχείρησή σου." : "Tell us what you need and we'll find the right solution for your business.") : (language === "el" ? "Συζητάμε τις ανάγκες, τους στόχους και τα επόμενα βήματα της επιχείρησής σου." : "Tell us about your business, your goals and what you want to build.")}
+                  </p>
+                  <div className="mt-1 flex min-h-10 w-full items-center justify-center">
+                    {pos === "center" && (slide.id === "newsletter" ? (
+                      <form onSubmit={handleNewsletterSubmit} onClick={e => e.stopPropagation()} className="flex w-full max-w-sm items-center gap-2">
+                        <Input type="email" aria-label="Email" placeholder={t.newsletter?.placeholder || "your@email.com"} value={email} onChange={e => setEmail(e.target.value)} required className="h-10 min-w-0 flex-1 rounded-[4px] bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-primary text-sm"/>
+                        <Button type="submit" disabled={isSubmitting} variant="hero" size="sm" className="group h-10 shrink-0 rounded-[4px] px-3 bg-white text-neutral-900 hover:bg-neutral-200">
+                          {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin"/> : <><span>{language === "el" ? "Εγγραφή" : "Subscribe"}</span><ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1"/></>}
                         </Button>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-                        <img src={googleMeetLogo} alt="" className="h-4 w-4 object-contain" />
-                        <span className="text-[11px] font-medium tracking-wide text-white/70">Google Meet</span>
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-white leading-tight">
-                        {language === "el" ? "Ας μιλήσουμε για το project σου." : "Let's talk about your project."}
-                      </h3>
-                      <p className="text-white/65 text-xs md:text-sm leading-relaxed max-w-sm">
-                        {language === "el" ? "Συζητάμε τις ανάγκες, τους στόχους και τα επόμενα βήματα της επιχείρησής σου." : "Tell us about your business, your goals and what you want to build."}
-                      </p>
-                      {pos === "center" && (
-                        <Button
-                          type="button"
-                          variant="hero"
-                          size="sm"
-                          onClick={(e) => { e.stopPropagation(); onOpenModal(); }}
-                          className="group mt-1 min-h-10 rounded-[4px] px-5 bg-white text-neutral-900 hover:bg-neutral-200"
-                        >
-                          {language === "el" ? "Κλείσε μια συνάντηση" : "Book a meeting"}
-                          <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                        </Button>
-                      )}
-                    </>
-                  )}
+                      </form>
+                    ) : (
+                      <Button type="button" variant="hero" size="sm" onClick={e => { e.stopPropagation(); onOpenModal(); }} className="group min-h-10 rounded-[4px] px-5 bg-white text-neutral-900 hover:bg-neutral-200">
+                        {slide.id === "cta" ? (language === "el" ? "Ξεκίνα το project σου" : "Start your project") : (language === "el" ? "Κλείσε μια συνάντηση" : "Book a meeting")}
+                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1"/>
+                      </Button>
+                    ))}
+                  </div>
                 </div>
               </div>
             );
