@@ -45,6 +45,46 @@ const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) =>
   );
 };
 
+const ServicesWaveMarquee = () => {
+  const { language } = useLanguage();
+  const labels = language === "el"
+    ? ["Web Development", "AI Automation", "Shopify E-Commerce", "AI Chatbots"]
+    : ["Web Development", "AI Automation", "Shopify E-Commerce", "AI Chatbots"];
+  const edge = (bottom: boolean) => (
+    <div aria-hidden="true" className={`sm-wave-edge ${bottom ? "sm-wave-bottom" : ""}`}>
+      {[0, 1, 2].map(i => <svg key={i} className={`sm-wave-layer sm-wave-layer-${i}`} viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C480 -10 960 130 1440 60C1920 -10 2400 130 2880 60V120H0Z" /></svg>)}
+    </div>
+  );
+  return (
+    <section aria-label={language === "el" ? "Οι υπηρεσίες μας" : "Our services"} className="sm-wave-marquee">
+      <style>{`
+        .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:15px 0; --sm-wave:#1d1d1f; }
+        .sm-wave-edge { position:absolute; inset:0 0 auto; height:16px; overflow:hidden; pointer-events:none; }
+        .sm-wave-bottom { top:auto; bottom:0; transform:scaleY(-1); }
+        .sm-wave-layer { position:absolute; inset:0 auto 0 0; width:200%; height:100%; fill:var(--sm-wave); animation:sm-wave-drift 9s linear infinite; }
+        .sm-wave-layer-0 { opacity:.25; animation-duration:14s; animation-delay:-4s; }
+        .sm-wave-layer-1 { opacity:.5; animation-direction:reverse; animation-delay:-2s; }
+        .sm-wave-layer-2 { animation-delay:-3s; }
+        .sm-wave-bottom .sm-wave-layer { animation-direction:reverse; }
+        .sm-wave-panel { position:relative; overflow:hidden; background:var(--sm-wave); padding:12px 0; }
+        .sm-wave-track { display:flex; width:max-content; animation:sm-wave-drift 27s linear infinite; }
+        .sm-wave-copy { display:flex; align-items:center; flex:none; }
+        .sm-wave-copy span { display:flex; align-items:center; gap:30px; padding-right:30px; color:#e7e7e7; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+        .sm-wave-copy span::after { content:""; width:4px; height:4px; border-radius:50%; background:#818181; }
+        .sm-wave-marquee:hover .sm-wave-track { animation-play-state:paused; }
+        @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media(max-width:767px) { .sm-wave-marquee { padding:9px 0; } .sm-wave-edge { height:10px; } .sm-wave-panel { padding:9px 0; } .sm-wave-copy span { font-size:11px; gap:20px; padding-right:20px; } }
+        @media(prefers-reduced-motion:reduce) { .sm-wave-layer,.sm-wave-track { animation:none; } .sm-wave-panel { overflow-x:auto; } .sm-wave-copy[aria-hidden="true"] { display:none; } }
+      `}</style>
+      {edge(false)}
+      <div className="sm-wave-panel"><div className="sm-wave-track">
+        {[0,1].map(copy => <div key={copy} className="sm-wave-copy" aria-hidden={copy === 1 ? true : undefined}>{[...labels,...labels].map((label,i) => <span key={i}>{label}</span>)}</div>)}
+      </div></div>
+      {edge(true)}
+    </section>
+  );
+};
+
 const SelectedProjects = () => {
   const { language } = useLanguage();
   const el = language === "el";
@@ -221,6 +261,7 @@ const Index = () => {
           <main className="flex-1 min-w-0 w-full max-w-full pt-20 md:pt-24">
             <Hero />
             <SelectedProjects />
+            <ServicesWaveMarquee />
 
             {/* Packages */}
             <AnimatedSection>
