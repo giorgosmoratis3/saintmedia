@@ -43,8 +43,8 @@ const PackagesCarousel = ({ onSelect }: PackagesCarouselProps) => {
       ],
       cta: isEl ? "ΞΕΚΙΝΑ" : "GET STARTED",
       serviceType: isEl ? "Κατασκευή Ιστοσελίδας" : "Website Development",
-      accent: "hsl(195 100% 50%)",
-      glow: "hsl(195 100% 50% / 0.35)",
+      accent: "hsl(210 100% 55%)",
+      glow: "hsl(210 100% 55% / 0.35)",
     },
     {
       id: "eshop",
