@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, QrCode, BellRing, CalendarCheck, Mail, Bot } from "lucide-react";
+import { ArrowRight, QrCode, BellRing, CalendarCheck, Mail, Bot, Code2 } from "lucide-react";
 import CollaborationRequestModal from "./CollaborationRequestModal";
 import CardDetailModal, { CardDetail } from "./CardDetailModal";
 import { useLanguage } from "@/contexts/language-context";
 import shopifyLogo from "@/assets/shopify-logo.png";
-import wordpressLogo from "@/assets/wordpress-logo.png";
 import n8nLogo from "@/assets/n8n-logo.png";
 
 type SlideType = "website" | "eshop" | "email" | "qrmenu" | "waiter" | "booking" | "automation" | "chatbot";
@@ -120,7 +119,7 @@ const Hero = () => {
       headline: t.hero.websiteHeadline,
       description: t.hero.websiteSub,
       cta: t.hero.websiteCta,
-      icon: <img src={wordpressLogo} alt="WordPress" className="w-7 h-7 md:w-10 md:h-10 object-contain" />,
+      icon: <Code2 aria-hidden="true" className="w-7 h-7 md:w-10 md:h-10 text-white/85" strokeWidth={1.7} />,
       serviceType: language === "el" ? "Κατασκευή Ιστοσελίδας" : "Website Development",
     },
     {
