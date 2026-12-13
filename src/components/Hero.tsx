@@ -385,10 +385,10 @@ const Hero = () => {
             })}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 relative z-20" aria-label={el ? "Βασικές υπηρεσίες" : "Core services"}>
+          <div className="mt-5 flex flex-nowrap overflow-x-auto overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-4 sm:overflow-visible gap-2 relative z-20" aria-label={el ? "Βασικές υπηρεσίες" : "Core services"}>
             {slides.map((slide, i) => (
               <button key={slide.type} type="button" onClick={() => setCurrent(i)} aria-pressed={i === current}
-                className={`min-h-11 rounded-[4px] px-2 py-2 text-[10px] sm:text-xs font-medium border transition-colors ${i === current ? "bg-[#fafafa] text-[#0a0a0a] border-white" : "bg-white/[.04] text-white/65 border-white/10 hover:bg-white/10 hover:text-white"}`}>
+                className={`min-h-11 shrink-0 snap-start whitespace-nowrap rounded-[4px] px-4 sm:px-2 py-2 text-[10px] sm:text-xs font-medium border transition-colors ${i === current ? "bg-[#fafafa] text-[#0a0a0a] border-white" : "bg-white/[.04] text-white/65 border-white/10 hover:bg-white/10 hover:text-white"}`}>
                 {slide.headline}
               </button>
             ))}
