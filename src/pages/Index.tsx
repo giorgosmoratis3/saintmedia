@@ -50,25 +50,25 @@ const ServicesWaveMarquee = () => {
   const el = language === "el";
   const edge = (bottom: boolean) => (
     <div aria-hidden="true" className={`sm-wave-edge ${bottom ? "sm-wave-bottom" : ""}`}>
-      {[0, 1, 2].map(i => <svg key={i} className={`sm-wave-layer sm-wave-layer-${i}`} viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C480 -10 960 130 1440 60C1920 -10 2400 130 2880 60V120H0Z" /></svg>)}
+      {[0, 1, 2].map(i => <svg key={i} className={`sm-wave-layer sm-wave-layer-${i}`} viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60C240 -15 480 -15 720 60S1200 135 1440 60S1920 -15 2160 60S2640 135 2880 60V120H0Z" /></svg>)}
     </div>
   );
   return (
     <section className="sm-wave-marquee" aria-labelledby="sm-wave-heading">
       <style>{`
-        .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:24px 0; --sm-wave:#303034; }
-        .sm-wave-edge { position:absolute; inset:0 0 auto; height:26px; overflow:hidden; pointer-events:none; }
+        .sm-wave-marquee { position:relative; isolation:isolate; overflow:hidden; padding:40px 0; --sm-wave:#ffffff; }
+        .sm-wave-edge { position:absolute; inset:0 0 auto; height:42px; overflow:hidden; pointer-events:none; }
         .sm-wave-bottom { top:auto; bottom:0; transform:scaleY(-1); }
         .sm-wave-layer { position:absolute; inset:0 auto 0 0; width:200%; height:100%; fill:var(--sm-wave); animation:sm-wave-drift 9s linear infinite; }
-        .sm-wave-layer-0 { fill:#77777f; opacity:.42; animation-duration:14s; animation-delay:-4s; }
-        .sm-wave-layer-1 { fill:#515159; opacity:.8; animation-direction:reverse; animation-delay:-2s; }
+        .sm-wave-layer-0 { fill:#ffffff; opacity:.24; animation-duration:14s; animation-delay:-4s; }
+        .sm-wave-layer-1 { fill:#ffffff; opacity:.52; animation-direction:reverse; animation-delay:-2s; }
         .sm-wave-layer-2 { animation-delay:-3s; }
         .sm-wave-bottom .sm-wave-layer { animation-direction:reverse; }
         .sm-wave-panel { position:relative; z-index:1; background:var(--sm-wave); text-align:center; padding:15px 20px; }
-        .sm-wave-panel h2 { color:#fff; font-size:clamp(20px,2.4vw,30px); line-height:1.2; font-weight:700; letter-spacing:-.025em; margin:0 0 6px; }
-        .sm-wave-panel p { color:#dedee2; font-size:13px; line-height:1.5; margin:0 auto; max-width:650px; }
+        .sm-wave-panel h2 { color:#111111; font-size:clamp(20px,2.4vw,30px); line-height:1.2; font-weight:700; letter-spacing:-.025em; margin:0 0 6px; }
+        .sm-wave-panel p { color:#444444; font-size:13px; line-height:1.5; margin:0 auto; max-width:650px; }
         @keyframes sm-wave-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-        @media(max-width:767px) { .sm-wave-marquee { padding:18px 0; } .sm-wave-edge { height:20px; } .sm-wave-panel { padding:12px 16px; } .sm-wave-panel p { font-size:12px; } }
+        @media(max-width:767px) { .sm-wave-marquee { padding:28px 0; } .sm-wave-edge { height:30px; } .sm-wave-panel { padding:12px 16px; } .sm-wave-panel p { font-size:12px; } }
         @media(prefers-reduced-motion:reduce) { .sm-wave-layer { animation:none; } }
       `}</style>
       {edge(false)}
