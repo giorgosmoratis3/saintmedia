@@ -189,8 +189,8 @@ const ServiceComparison = () => {
       `}</style>
       <div className="sm-compare-layout">
         <div className="sm-compare-copy">
-          <h2>{el ? "ΠΕΡΙΣΣΟΤΕΡΗ ΑΞΙΑ." : "MORE VALUE."}<span>{el ? "ΛΙΓΟΤΕΡΑ ΜΗΝΙΑΙΑ ΚΟΣΤΗ." : "FEWER MONTHLY COSTS."}</span></h2>
-          <p>{el ? "Συνδύασε την ιστοσελίδα, τις διασυνδέσεις και τους αυτοματισμούς σου σε μία λύση, προσαρμοσμένη στην επιχείρησή σου." : "Bring your website, integrations and automations together in one solution, tailored to your business."}</p>
+          <h2>{el ? "ΕΝΔΕΙΚΤΙΚΟ ΚΟΣΤΟΣ" : "SEPARATE SERVICES:"}<span>{el ? "€342 / ΜΗΝΑ" : "€342 / MONTH"}</span></h2>
+          <p>{el ? "Συνδύασε την ιστοσελίδα, τις διασυνδέσεις και τους αυτοματισμούς σου σε μία λύση, προσαρμοσμένη στην επιχείρησή σου." : "Bring your website, integrations and automations together instead of paying for each service separately."}</p>
         </div>
         <div className="min-w-0"><div className="sm-compare">
         <table className="sm-compare-table">
