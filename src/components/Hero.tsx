@@ -119,7 +119,7 @@ const Hero = () => {
       headline: t.hero.websiteHeadline,
       description: t.hero.websiteSub,
       cta: t.hero.websiteCta,
-      icon: <Code2 aria-hidden="true" className="w-7 h-7 md:w-10 md:h-10 text-white/85" strokeWidth={1.7} />,
+      icon: <Code2 aria-hidden="true" className="w-7 h-7 md:w-10 md:h-10 text-[#3B82F6]" strokeWidth={1.7} />,
       serviceType: language === "el" ? "Κατασκευή Ιστοσελίδας" : "Website Development",
     },
     {
