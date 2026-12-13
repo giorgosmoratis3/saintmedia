@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import Hero from "@/components/Hero";
 import LoadingScreen from "@/components/LoadingScreen";
 import Footer from "@/components/Footer";
@@ -56,17 +56,18 @@ const SelectedProjects = () => {
     const left = card.offsetLeft - (track.firstElementChild as HTMLElement).offsetLeft;
     track.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = trackRef.current;
     if (!node || !("IntersectionObserver" in window)) return;
+    node.dataset.revealReady = "true";
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         node.dataset.revealed = "true";
         observer.disconnect();
       }
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: "0px 0px 80px 0px" });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); delete node.dataset.revealReady; };
   }, []);
   return (
     <section id="projects" aria-labelledby="selected-work-title" className="relative overflow-hidden py-12 md:py-20 text-white">
@@ -74,7 +75,10 @@ const SelectedProjects = () => {
         @keyframes saint-project-reveal { from { opacity:0; transform:translateX(64px) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
         .saint-project-card { opacity:1; }
         .saint-project-grid { scrollbar-width:none; } .saint-project-grid::-webkit-scrollbar { display:none; }
-        @media (min-width: 768px) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; } }
+        @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+          .saint-project-grid[data-reveal-ready="true"]:not([data-revealed="true"]) .saint-project-card { opacity:0; transform:translateX(64px) scale(.97); }
+          .saint-project-grid[data-revealed="true"] .saint-project-card { animation:saint-project-reveal .8s cubic-bezier(.16,1,.3,1) both; }
+        }
         @media (max-width: 767px) { .saint-project-card { animation:none !important; opacity:1; transform:none; } }
         @media (prefers-reduced-motion: reduce) { .saint-project-grid[data-revealed="true"] .saint-project-card { animation:none; } }
       `}</style>
