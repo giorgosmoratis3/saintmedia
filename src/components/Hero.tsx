@@ -293,8 +293,8 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden text-white px-6 md:px-12 lg:px-20 pt-10 md:pt-14 lg:pt-16 pb-4 md:pb-6">
-      <div className="relative mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] items-center gap-10 md:gap-6 lg:gap-12 min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-9.5rem)] lg:min-h-[calc(100svh-10rem)] pb-12 md:pb-20">
+    <section className="relative isolate w-full min-w-0 max-w-full overflow-x-clip text-white px-6 md:px-12 lg:px-20 pt-10 md:pt-14 lg:pt-16 pb-4 md:pb-6">
+      <div className="relative mx-auto w-full min-w-0 max-w-7xl grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] items-center gap-10 md:gap-6 lg:gap-12 min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-9.5rem)] lg:min-h-[calc(100svh-10rem)] pb-12 md:pb-20">
         <div className="min-w-0 text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[.12] bg-white/[.08] px-3 py-1 text-[10px] md:text-xs tracking-wider font-medium uppercase text-white/70 backdrop-blur-xl"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />SAINTMEDIA · Web &amp; AI Studio</div>
           <SaintHeroTitle key={language} language={language} />
@@ -310,7 +310,7 @@ const Hero = () => {
         </div>
         {/* 3D Carousel */}
         <div id="saint-hero-services" className="relative min-w-0 w-full max-w-[760px] justify-self-end scroll-mt-24" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }} onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
-          <div className="relative h-[330px] md:h-[360px] flex items-center justify-center">
+          <div className="relative w-full min-w-0 h-[330px] md:h-[360px] flex items-center justify-center">
             {slides.map((slide, i) => {
               const pos = getPosition(i);
               return (
@@ -347,7 +347,7 @@ const Hero = () => {
                   tabIndex={pos === "hidden" ? -1 : 0}
                   aria-hidden={pos === "hidden"}
                   onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.currentTarget.click(); } }}
-                  className="absolute w-[76%] sm:w-[68%] md:w-[72%] lg:w-[65%] group/card"
+                  className="absolute left-1/2 -ml-[38%] sm:-ml-[34%] md:-ml-[36%] lg:-ml-[32.5%] w-[76%] sm:w-[68%] md:w-[72%] lg:w-[65%] group/card"
                   style={{
                     ...positionStyles[pos],
                     transition: "all 0.55s cubic-bezier(0.4, 0, 0.2, 1)",
