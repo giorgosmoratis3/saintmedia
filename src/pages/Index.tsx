@@ -164,39 +164,32 @@ const ServiceComparison = () => {
     ["Tool integrations", "Manual integrations"],
   ];
   return (
-    <section aria-labelledby="sm-comparison-title" className="relative py-10 md:py-16 text-white">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
-        <div className="mb-8 md:mb-10">
-          <p className="text-[11px] uppercase tracking-[.2em] text-white/45">{el ? "Η προσέγγισή μας" : "Our approach"}</p>
-          <h2 id="sm-comparison-title" className="mt-2 text-3xl md:text-5xl font-bold tracking-tight">{el ? "Όλα όσα χρειάζεσαι." : "Everything you need."}</h2>
-          <p className="mt-3 max-w-xl text-sm md:text-base text-white/55">{el ? "Σχεδιασμός, ανάπτυξη και αυτοματισμοί, ανάλογα με τις ανάγκες του έργου σου." : "Design, development and automation, tailored to the needs of your project."}</p>
-        </div>
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-white/[.045] shadow-[0_12px_40px_rgba(0,0,0,.18)]">
-          <table className="w-full table-fixed border-collapse text-left">
-            <colgroup><col className="w-[43%] md:w-[44%]"/><col className="w-[27%] md:w-[26%]"/><col className="w-[30%]"/></colgroup>
-            <thead>
-              <tr className="border-b border-white/10">
-                <th scope="col" className="px-3 py-5 md:px-6 text-xs md:text-sm font-medium text-white/50">{el ? "Δυνατότητες" : "Capabilities"}</th>
-                <th scope="col" className="border-x border-white/15 bg-white/[.09] px-2 py-5 text-center">
-                  <div className="flex flex-col items-center justify-center gap-1 md:flex-row md:gap-2">
-                    <img src={saintmediaLogo} alt="" className="h-7 w-auto md:h-9"/>
-                    <span className="text-xs md:text-base font-bold tracking-tight">SaintMedia</span>
-                  </div>
-                </th>
-                <th scope="col" className="px-2 py-5 md:px-4 text-center text-xs md:text-sm font-semibold text-white/70">{el ? "DIY προσέγγιση" : "DIY approach"}</th>
-              </tr>
-            </thead>
-            <tbody>{rows.map(([feature, alternative]) => (
-              <tr key={feature} className="border-b border-white/10 last:border-b-0">
-                <th scope="row" className="px-3 py-4 md:px-6 md:py-5 text-xs md:text-sm font-medium text-white/90 break-words">{feature}</th>
-                <td className="border-x border-white/15 bg-white/[.09] px-2 py-4 text-center"><Check className="mx-auto h-5 w-5 md:h-6 md:w-6 text-white" aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td>
-                <td className="px-2 py-4 md:px-4 text-center text-[11px] md:text-sm text-white/50 break-words">{alternative}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-center text-xs leading-relaxed text-white/40">{el ? "Οι δυνατότητες και οι διασυνδέσεις εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου." : "Features and integrations depend on the selected package and project requirements."}</p>
+    <section aria-label={el ? "Σύγκριση δυνατοτήτων" : "Service comparison"} className="relative px-5 py-10 md:px-8 md:py-16">
+      <style>{`
+        .sm-compare { --feature:57%; --highlight:17%; position:relative; isolation:isolate; max-width:860px; margin:auto; padding:0 0 42px; }
+        .sm-compare::before { content:""; position:absolute; z-index:-1; left:var(--feature); width:var(--highlight); top:0; bottom:0; background:#414141; border-radius:28px; box-shadow:0 10px 24px #0002; }
+        .sm-compare-table { width:100%; table-layout:fixed; border-spacing:0; text-align:center; }
+        .sm-compare-table thead th { height:104px; font-size:clamp(15px,2.4vw,27px); font-weight:700; color:#f5f5f5; }
+        .sm-compare-table tbody tr > * { height:65px; padding:10px 12px; font-size:clamp(12px,1.8vw,22px); font-weight:400; border-bottom:1px solid #ffffff18; }
+        .sm-compare-table tbody th,.sm-compare-table tbody td:last-child { background:#222222; }
+        .sm-compare-table tbody td:last-child { color:#bdbdbd; }
+        .sm-compare-table tbody tr:first-child th { border-top-left-radius:24px; }
+        .sm-compare-table tbody tr:first-child td:last-child { border-top-right-radius:24px; }
+        .sm-compare-table tbody tr:last-child th { border-bottom-left-radius:24px; }
+        .sm-compare-table tbody tr:last-child td:last-child { border-bottom-right-radius:24px; }
+        .sm-compare-table tbody tr:last-child > * { border-bottom:0; }
+        .sm-compare-table tbody td:nth-child(2) { color:white; }
+        .sm-compare-table tbody { filter:drop-shadow(0 8px 8px #0002); }
+        @media(max-width:767px) { .sm-compare { --feature:52%; --highlight:20%; padding-bottom:28px; } .sm-compare::before { border-radius:20px; } .sm-compare-table thead th { height:78px; } .sm-compare-table tbody tr > * { height:57px; padding:8px 5px; } }
+      `}</style>
+      <div className="sm-compare">
+        <table className="sm-compare-table">
+          <colgroup><col style={{width:"var(--feature)"}}/><col style={{width:"var(--highlight)"}}/><col/></colgroup>
+          <thead><tr><th scope="col"><span className="sr-only">{el ? "Δυνατότητες" : "Capabilities"}</span></th><th scope="col"><img src={saintmediaLogo} alt="SaintMedia" className="mx-auto h-12 w-auto md:h-16"/></th><th scope="col">{el ? "DIY" : "DIY"}</th></tr></thead>
+          <tbody>{rows.map(([feature, alternative]) => <tr key={feature}><th scope="row" className="text-white">{feature}</th><td><Check className="mx-auto h-6 w-6 md:h-8 md:w-8" strokeWidth={3} aria-hidden="true"/><span className="sr-only">{el ? "Διαθέσιμο" : "Available"}</span></td><td>{alternative}</td></tr>)}</tbody>
+        </table>
       </div>
+      <p className="mx-auto mt-2 max-w-3xl text-center text-xs text-white/40">{el ? "Οι δυνατότητες εξαρτώνται από το επιλεγμένο πακέτο και τις απαιτήσεις του έργου." : "Features depend on the selected package and project requirements."}</p>
     </section>
   );
 };
