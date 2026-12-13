@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import Hero from "@/components/Hero";
+import HomepageProjects from "@/components/HomepageProjects";
 import LoadingScreen from "@/components/LoadingScreen";
 import Footer from "@/components/Footer";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -28,7 +29,7 @@ const Index = () => {
 
   const navItems = [
     { title: t.nav.home, url: "/" },
-    { title: t.nav.services, url: "/services" },
+    { title: language === "el" ? "Πώς λειτουργεί" : "How it works", url: "/how-it-works" },
     
     
     { title: t.nav.eshopSetup, url: "/eshop-setup" },
@@ -132,6 +133,10 @@ const Index = () => {
             {/* Tools Logos */}
             <AnimatedSection>
               <ToolsLogos />
+            </AnimatedSection>
+
+            <AnimatedSection>
+              <div className="px-6 md:px-12 lg:px-20 py-8 md:py-12"><HomepageProjects /></div>
             </AnimatedSection>
 
             {/* Newsletter + CTA Carousel */}
