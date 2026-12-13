@@ -25,8 +25,8 @@ const projectSites = [
   { domain: "bekeridistravel.gr", name: "Bekeridis Travel" },
   { domain: "fr-xaleplis.gr", name: "FR Xaleplis" },
   { domain: "topatriko-aigio.gr", name: "To Patriko" },
-  { domain: "devving.space", name: "devving space" },
   { domain: "csstavrianou.com", name: "CS Stavrianou" },
+  { domain: "devving.space", name: "devving space" },
 ];
 
 const ProjectThumbnail = ({ domain, name }: { domain: string; name: string }) => {
