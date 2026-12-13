@@ -276,13 +276,7 @@ const PackagesCarousel = ({ onSelect }: PackagesCarouselProps) => {
                         e.stopPropagation();
                         onSelect(pkg.serviceType);
                       }}
-                      className="mt-7 md:mt-8 w-full py-4 rounded-2xl text-white font-bold tracking-wide flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
-                      style={{
-                        background: "linear-gradient(135deg, hsl(0 0% 100% / 0.12) 0%, hsl(0 0% 100% / 0.06) 100%)",
-                        border: `1px solid ${pkg.accent}`,
-                        backdropFilter: "blur(12px)",
-                        boxShadow: `0 8px 24px -8px ${pkg.glow}`,
-                      }}
+                      className="mt-7 md:mt-8 w-full inline-flex items-center justify-center gap-2.5 min-h-[38px] rounded-[4px] border border-[#fafafa] bg-[#fafafa] px-[14px] py-2.5 text-[13px] font-normal leading-[1.3] text-[#0a0a0a] hover:bg-[#dedee8] hover:border-[#dedee8] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9da7e3]"
                     >
                       {pkg.cta}
                       <ArrowRight className="w-4 h-4" />
